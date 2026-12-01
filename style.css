@@ -424,3 +424,14 @@ img{height:auto}
   .phero .hero-visual{padding:34px 22px}
 }
 :root{--mu2:#7d8fb0}
+
+/* ---------- accordions: tighter rows ---------- */
+.faq details{margin-bottom:8px}
+.faq summary{padding:13px 18px;font-size:16px;line-height:1.4;min-height:0}
+.faq summary:after{font-size:18px;line-height:1;margin-top:-2px}
+.faq .ans{padding:2px 18px 15px;font-size:14.8px;line-height:1.72}
+@media(max-width:560px){
+  .faq summary{padding:12px 15px;font-size:15px}
+  .faq .ans{padding:0 15px 13px;font-size:14.5px;line-height:1.7}
+  .faq details{margin-bottom:7px}
+}
