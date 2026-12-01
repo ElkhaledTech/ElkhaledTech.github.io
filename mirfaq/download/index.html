@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تحميل مِرفاق 4.2 لأندرويد | الخالد تك</title>
-<meta name="description" content="تحميل مِرفاق الإصدار 4.2 لأندرويد: الحجم 18.8 ميجا، يعمل على أندرويد 8.0 أو أحدث، مع خطوات التثبيت وملاحظات الآيفون.">
+<title>تحميل مِرفاق 4.3 لأندرويد | الخالد تك</title>
+<meta name="description" content="تحميل مِرفاق الإصدار 4.3 لأندرويد: الحجم 16.3 ميجا، يعمل على أندرويد 8.0 أو أحدث، مع خطوات التثبيت وملاحظات الآيفون.">
 <meta name="theme-color" content="#070b14">
 <link rel="icon" href="../../favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -68,16 +68,16 @@
         </div>
 
         <div class="dl-facts">
-          <div><b>4.2</b><span>الإصدار</span></div>
-          <div><b>18.8 ميجا</b><span>حجم الملف</span></div>
+          <div><b>4.3</b><span>الإصدار</span></div>
+          <div><b>16.3 ميجا</b><span>حجم الملف</span></div>
           <div><b>8.0+</b><span>أندرويد</span></div>
         </div>
 
-        <a class="btn primary block lg" href="../../downloads/Mirfaq.apk" download>
+        <a class="btn primary block lg" id="dlBtn" href="../../downloads/Mirfaq.apk" download>
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M8 11l4 4 4-4M5 20h14"/></svg>
           تحميل الآن
         </a>
-        <div class="dl-foot">الإصدار 4.2 · أندرويد 8.0 أو أحدث · 18.8 ميجا<br>التحميل مباشر من موقع الخالد تك الرسمي.</div>
+        <div class="dl-foot">الإصدار 4.3 · أندرويد 8.0 أو أحدث · 16.3 ميجا<br>التحميل مباشر من موقع الخالد تك الرسمي.</div>
         <div class="dl-credit">تم التطوير بواسطة <b>الخالد تك</b></div>
         </div>
         <div class="dl-visual rv"><div class="phone"><img src="../../assets/shots/mirfaq-hero.jpg" alt="شاشة مِرفاق" width="520" height="837"></div></div>
@@ -223,5 +223,46 @@
 </footer>
 
 <script src="../../script.js"></script>
+
+<script>
+/* بوابة الحد الأدنى لإصدار أندرويد: تقرأ minAndroid من ملف الإعدادات،
+   وتمنع التحميل فقط عندما يكون إصدار الجهاز معروفاً وأقل من الحد.
+   المتصفحات المكتبية أو غير المعروفة يُسمح لها دائماً، وعند تعذّر قراءة
+   الملف يُستخدم الحد الافتراضي 26 (أندرويد 8.0). */
+(function(){
+  var MIN_DEFAULT=26;
+  var DEF_MSG='عذراً، هذا الإصدار من مِرفاق يتطلب أندرويد 8.0 أو أحدث ولا يمكن تثبيته على جهازك. إن كان لديك إصدار أقدم مثبّت فسيستمر في العمل كما هو.';
+  /* تحويل رقم API إلى رقم إصدار أندرويد الرئيسي الذي يظهر في المتصفح */
+  function apiToMajor(api){var T={21:5,22:5,23:6,24:7,25:7,26:8,27:8,28:9,29:10,30:11,31:12,32:12,33:13,34:14,35:15,36:16};return T[api]||(api>36?api-20:8);}
+  var m=/Android\s+(\d+)/i.exec(navigator.userAgent||'');
+  var devMajor=m?parseInt(m[1],10):null;
+  if(devMajor===null)return;
+  function gate(minApi,msg){
+    if(devMajor>=apiToMajor(minApi))return;
+    var btn=document.getElementById('dlBtn');if(!btn)return;
+    btn.style.display='none';
+    var d=document.createElement('div');
+    d.className='note';
+    d.style.marginTop='4px';
+    d.innerHTML='<div><h4>جهازك لا يدعم هذا الإصدار</h4><p></p></div>';
+    d.querySelector('p').textContent=msg+' ';
+    var a=document.createElement('a');
+    a.href='https://khaledmousa2005.github.io/mirfaq/';
+    a.target='_blank';a.rel='noopener';
+    a.style.cssText='color:var(--c1);font-weight:700';
+    a.textContent='يمكنك استخدام نسخة الويب من المتصفح.';
+    d.querySelector('p').appendChild(a);
+    btn.parentNode.insertBefore(d,btn.nextSibling);
+    var foot=btn.parentNode.querySelector('.dl-foot');if(foot)foot.style.display='none';
+  }
+  fetch('https://khaledmousa2005.github.io/mirfaq-config/config.json?t='+Math.floor(Date.now()/600000),{cache:'no-store'})
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(c){
+      var m=(c&&c.minAndroid)||{};
+      gate(typeof m.api==='number'?m.api:MIN_DEFAULT,(m.message&&m.message.ar)||DEF_MSG);
+    })
+    .catch(function(){gate(MIN_DEFAULT,DEF_MSG)});
+})();
+</script>
 </body>
 </html>
