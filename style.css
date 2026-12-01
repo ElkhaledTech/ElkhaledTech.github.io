@@ -435,3 +435,7 @@ img{height:auto}
   .faq .ans{padding:0 15px 13px;font-size:14.5px;line-height:1.7}
   .faq details{margin-bottom:7px}
 }
+
+/* ---------- FAQ section heads: tighten the gap to the first row ---------- */
+.faq-head{margin-bottom:16px}
+@media(max-width:560px){.faq-head{margin-bottom:12px}}
