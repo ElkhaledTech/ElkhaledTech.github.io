@@ -23,6 +23,7 @@
     <link rel="stylesheet" href="css/animations.css">
     <link rel="stylesheet" href="css/v2.css">
     <link rel="stylesheet" href="css/home2.css">
+    <link rel="stylesheet" href="css/explore.css">
 </head>
 <body>
 
@@ -109,6 +110,56 @@
         </div>
         <a class="hp-friday" id="hp-friday" href="quran.html" style="display:none"><b>يوم الجمعة</b><span>سورة الكهف، والإكثار من الصلاة على النبي ﷺ، وساعة الإجابة.</span></a>
     </section>
+
+    <!-- استكشف -->
+    <h2 class="h2-title"><span></span>استكشف</h2>
+    <section class="ex-home-sec" aria-label="استكشف">
+      <div class="ex-card" id="ex-ayah">
+        <h2 class="ex-h"><i data-icon="quran" data-icon-size="20"></i>آية اليوم</h2>
+        <div class="ex-ayah-t" id="ex-ayah-t" data-noi18n="1"></div>
+        <div class="ex-ref" id="ex-ayah-r" data-noi18n="1"></div>
+        <details class="ex-tafsir"><summary>التفسير الميسَّر</summary><p id="ex-ayah-tf" data-noi18n="1"></p></details>
+        <div class="ex-acts">
+          <a class="ex-btn" id="ex-ayah-read" href="#"><i data-icon="book" data-icon-size="18"></i>قراءة بالتفسير</a>
+          <button class="ex-btn" id="ex-ayah-copy" type="button">نسخ</button>
+          <button class="ex-btn ex-pri" id="ex-ayah-share" type="button">مشاركة كحالة</button>
+        </div>
+      </div>
+      <div class="ex-card" id="ex-dhikr">
+        <h2 class="ex-h"><i data-icon="beads" data-icon-size="20"></i>ذكر اليوم</h2>
+        <div class="ex-dhikr-t" id="ex-dhikr-t" data-noi18n="1"></div>
+        <div class="ex-ref" id="ex-dhikr-r" data-noi18n="1"></div>
+        <div class="ex-acts">
+          <button class="ex-btn" id="ex-dhikr-copy" type="button">نسخ</button>
+          <button class="ex-btn ex-pri" id="ex-dhikr-share" type="button">مشاركة كحالة</button>
+        </div>
+      </div>
+      <div class="ex-card">
+        <h2 class="ex-h"><i data-icon="sparkle" data-icon-size="20"></i>خلفيات إسلامية</h2>
+        <div class="ex-row" id="ex-wp"></div>
+        <p class="ex-sub" style="margin-top:6px">خلفيات إضافية: تُحمَّل عند توفر الإنترنت وتُحفظ في معرض الهاتف ضمن مجلد Mirfaq.</p>
+        <div class="ex-row" id="ex-wp-on"></div>
+        <div class="ex-acts"><a class="ex-btn" href="explore.html">المزيد</a></div>
+      </div>
+      <div class="ex-card">
+        <h2 class="ex-h"><i data-icon="gift" data-icon-size="20"></i>حالات واتساب</h2>
+        <div class="ex-row" id="ex-st"></div>
+        <div class="ex-acts"><a class="ex-btn" href="explore.html">المزيد</a></div>
+      </div>
+    </section>
+    <div class="ex-modal" id="ex-modal" hidden>
+      <div class="ex-sheet" role="dialog" aria-modal="true">
+        <div class="ex-prev"><canvas id="ex-cv" width="1080" height="1920"></canvas></div>
+        <div class="ex-name" id="ex-mname"></div>
+        <div class="ex-acts">
+          <button class="ex-btn ex-pri" id="ex-m-share" type="button">مشاركة</button>
+          <button class="ex-btn" id="ex-m-save" type="button">حفظ في الجهاز</button>
+          <button class="ex-btn" id="ex-m-set" type="button">تعيين خلفية للتطبيق</button>
+          <button class="ex-btn" id="ex-m-close" type="button">إغلاق</button>
+        </div>
+      </div>
+    </div>
+    <div class="ex-toast" id="ex-toast" hidden></div>
 
     <!-- وصول سريع -->
     <h2 class="h2-title"><span></span>وصول سريع</h2>
@@ -232,6 +283,11 @@
 <script src="js/azkar-cats.js"></script>
 <script src="js/location.js"></script>
 <script src="js/home2.js"></script>
+<script src="js/quran-surahs.js"></script>
+<script src="js/wallpapers.js"></script>
+<script src="js/wallpapers-online.js"></script>
+<script src="js/names-data.js"></script>
+<script src="js/explore.js"></script>
 <script src="js/firstrun.js"></script>
 
 

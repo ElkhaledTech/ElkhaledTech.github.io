@@ -33,6 +33,7 @@ const MF_HUB = [
   { id: "quran-audio", group: "quran", href: "quran-audio.html", icon: "headphones", label: "المصحف الصوتي", desc: "استماع وتحميل بأصوات القرّاء" },
   { id: "khatmah", group: "quran", href: "khatmah.html", icon: "bookmark", label: "متابعة الختمة", desc: "وردك وتقدّمك" },
   { id: "names", group: "quran", href: "names.html", icon: "rosette", label: "أسماء الله الحسنى", desc: "٩٩ اسماً بمعانيها" },
+  { id: "explore", group: "quran", href: "explore.html", icon: "sparkle", label: "استكشف", desc: "آية وذكر اليوم، خلفيات وحالات للمشاركة" },
 
   { id: "fiqh", group: "learn", href: "fiqh.html", icon: "scale", label: "فقه الصلاة", desc: "الأحكام خطوة بخطوة" },
   { id: "wudu", group: "learn", href: "wudu.html", icon: "drop", label: "الوضوء", desc: "صفة الوضوء بالترتيب" },

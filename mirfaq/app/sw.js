@@ -3,7 +3,7 @@
    يخزن كل ملفات التطبيق للعمل بدون إنترنت
 ========================================= */
 
-const CACHE_VERSION = "mirfaq-v4.3.4";
+const CACHE_VERSION = "mirfaq-v4.3.4-r2";
 
 const ASSETS = [
   "img/charity/aburish.webp", "img/charity/clothing.webp", "img/charity/efb.webp", "img/charity/kasr.webp", "img/charity/lifemakers.webp", "img/charity/mersal.webp", "img/charity/myf.webp", "img/charity/orman.webp", "img/charity/rc.webp", "img/charity/resala.webp", "img/charity/zahrawan.webp", "img/charity/zakat.webp",
@@ -20,7 +20,7 @@ const ASSETS = [
     "achievements.html",
     "settings.html",
     "about.html","css/about-pro.css",
-    "tools.html","cards.html","js/cards.js","khatmah.html","js/khatmah.js","js/azkar-cats.js","profile.html","js/profile.js","js/profile-plus.js","quran.html","tafsir.html","css/tafsir.css","js/tafsir.js","data/tafsir-muyassar.txt","data/quran-uthmani.txt","fonts/amiri-quran.ttf","js/quran.js","js/quran-surahs.js","hijri.html","names.html","qibla.html","js/hub.js","js/hijri.js","js/names.js","js/names-data.js","js/qibla-page.js","js/ui.js","js/extra-pages.js","ramadan.html","mood.html","hajj.html","audio/adhan_takbeer.ogg","audio/tone_soft.ogg","js/config.js","support.html","adhan-screen.html","js/settings-extra.js","js/settings-prayers.js","js/settings-search.js","js/pre-sound.js","js/cities-gov.js","js/display-settings.js","audio/pre_nasheed.ogg","audio/dua_shaarawy.ogg","audio/dua_shaarawy_short.ogg",
+    "tools.html","cards.html","js/cards.js","khatmah.html","js/khatmah.js","js/azkar-cats.js","profile.html","js/profile.js","js/profile-plus.js","quran.html","tafsir.html","explore.html","css/explore.css","js/explore.js","js/wallpapers.js","js/wallpapers-online.js","css/tafsir.css","js/tafsir.js","data/tafsir-muyassar.txt","data/quran-uthmani.txt","fonts/amiri-quran.ttf","js/quran.js","js/quran-surahs.js","hijri.html","names.html","qibla.html","js/hub.js","js/hijri.js","js/names.js","js/names-data.js","js/qibla-page.js","js/ui.js","js/extra-pages.js","ramadan.html","mood.html","hajj.html","audio/adhan_takbeer.ogg","audio/tone_soft.ogg","js/config.js","support.html","adhan-screen.html","js/settings-extra.js","js/settings-prayers.js","js/settings-search.js","js/pre-sound.js","js/cities-gov.js","js/display-settings.js","audio/pre_nasheed.ogg","audio/dua_shaarawy.ogg","audio/dua_shaarawy_short.ogg",
     "manifest.webmanifest",
     "Mirfaq.png",
     "donate.html",
