@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>مِرفاق - المصحف الصوتي</title>
+    <meta name="theme-color" content="#0f172a">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/v2.css">
+</head>
+<body>
+<script>try{if(JSON.parse(localStorage.getItem("mirfaq.settings")||"{}").simpleMode)document.body.classList.add("simple-mode")}catch(e){}</script>
+<nav class="navbar">
+    <div class="nav-right">
+        <img src="Mirfaq.png" alt="شعار مِرفاق" class="logo">
+        <span class="site-name">مِرفاق</span>
+    </div>
+    <div class="nav-left">
+        <a href="index.html">الرئيسية</a>
+        <a href="quran.html">المصحف</a>
+        <a href="settings.html">الإعدادات</a>
+    </div>
+</nav>
+<main class="page-main qa-main">
+<div class="card">
+  <h2><i data-icon="play"></i> المصحف الصوتي</h2>
+  <p class="cal-note">تلاوة كاملة للمصحف بأصوات نخبة القرّاء. يعمل بالاتصال، ونزّل أي سورة لتسمعها دون اتصال.</p>
+  <button class="kh-linkrow" id="qa-resume" type="button" style="display:none;width:100%"></button>
+  <div id="qa-view-r">
+    <input id="qa-r-search" class="names-q" type="search" placeholder="ابحث عن قارئ…">
+    <div id="qa-reciters" class="qa-reciters"></div>
+  </div>
+  <div id="qa-view-s" style="display:none">
+    <div class="qa-shead"><button class="mu-iconbtn" id="qa-back" type="button" aria-label="رجوع"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 6l6 6-6 6"/></svg></button><strong id="qa-r-title"></strong></div>
+    <input id="qa-s-search" class="names-q" type="search" placeholder="ابحث عن سورة بالاسم أو الرقم…">
+    <div id="qa-surahs"></div>
+  </div>
+</div>
+</main>
+<div class="mu-player" id="qa-player" style="display:none">
+  <div class="mu-pl-row1"><div><div id="qa-pl-title" class="mu-pl-title"></div><div id="qa-pl-sub" class="qa-pl-sub"></div></div>
+    <select id="qa-speed" class="mu-speed" aria-label="السرعة"><option value="0.75">٠٫٧٥×</option><option value="1" selected>١×</option><option value="1.25">١٫٢٥×</option><option value="1.5">١٫٥×</option><option value="2">٢×</option></select>
+  </div>
+  <div class="qa-times"><span id="qa-t-cur">٠:٠٠</span><span id="qa-t-dur">٠:٠٠</span></div><div class="qa-seekrow"><input id="qa-seek" type="range" min="0" max="100" value="0" step="0.5"></div>
+  <div class="mu-pl-row2">
+    <button class="mu-iconbtn" id="qa-prev" type="button" aria-label="السورة السابقة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6"/></svg></button>
+    <button class="mu-iconbtn mu-playbtn" id="qa-play" type="button" aria-label="تشغيل/إيقاف"><i data-icon="play"></i></button>
+    <button class="mu-iconbtn" id="qa-next" type="button" aria-label="السورة التالية"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 6l6 6-6 6M5 6l6 6-6 6"/></svg></button>
+    <button class="mu-iconbtn" id="qa-sleep" type="button">مؤقت النوم</button>
+    <button class="mu-iconbtn" id="qa-stop" type="button" aria-label="إيقاف"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
+  </div>
+</div>
+<script src="js/icons.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/quran-surahs.js"></script>
+<script src="js/reciters.js"></script>
+<script src="js/quran-audio.js"></script>
+</body></html>

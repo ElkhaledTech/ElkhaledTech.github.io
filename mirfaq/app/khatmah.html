@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>مِرفاق - الختمة</title>
+    <meta name="theme-color" content="#0f172a">
+
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/v2.css">
+    <link rel="stylesheet" href="css/home2.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-right">
+        <img src="Mirfaq.png" alt="شعار مِرفاق" class="logo">
+        <span class="site-name">مِرفاق</span>
+    </div>
+    <div class="nav-left">
+        <a href="index.html">الرئيسية</a>
+        <a href="azkar.html">الأذكار</a>
+        <a href="tasbih.html">السبحة</a>
+        <a href="missed-prayers.html">الصلوات الفائتة</a>
+        <a href="settings.html">الإعدادات</a>
+    </div>
+</nav>
+
+<main class="page-main">
+<div class="card"><div class="kh-title"><h2><i data-icon="quran"></i> ختمتي</h2><button class="kh-taction" id="k-new" type="button">بدء ختمة جديدة</button></div>
+<p class="cal-note">يتتبّع قراءتك للمصحف (٦٠٤ صفحات). بياناتك على جهازك فقط.</p>
+<div class="kh-hero">
+  <div class="kh-ring" role="img" aria-label="نسبة الختمة">
+    <svg viewBox="0 0 120 120"><circle class="kh-ring-bg" cx="60" cy="60" r="52"/><circle class="kh-ring-fg" id="k-ring" cx="60" cy="60" r="52"/></svg>
+    <div class="kh-ring-txt"><strong id="k-pct">0%</strong><small id="k-line"></small></div>
+  </div>
+  <div class="kh-hero-side">
+    <div class="kh-chip"><span id="k-fin">0</span><small>ختمات مكتملة</small></div>
+    <div class="kh-chip"><span id="k-today-n">0</span><small>صفحات اليوم</small></div>
+  </div>
+</div>
+<label for="k-days">أريد أن أختم في (يوم):</label><input id="k-days" class="names-q" type="number" min="1" max="365" value="30">
+<p id="k-target" class="cal-note"></p>
+<div class="kh-log">
+  <div class="kh-step" role="group" aria-label="عدد الصفحات">
+    <button type="button" class="on" data-n="1">١</button>
+    <button type="button" data-n="5">٥</button>
+    <button type="button" data-n="10">١٠</button>
+    <button type="button" data-n="0">أخرى…</button>
+  </div>
+  <button class="btn kh-primary" id="k-add" type="button">سجّلت ورد اليوم (+١)</button>
+</div>
+<div class="kh-row2"><button class="btn neutral" id="k-p20" type="button">+ جزء (٢٠ صفحة)</button><button class="btn neutral" id="k-undo" type="button">تراجع</button></div>
+<a href="quran.html#wird=1" class="kh-linkrow"><span><i data-icon="book"></i> فتح المصحف</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></a>
+</div>
+
+<div class="card"><h2><i data-icon="users"></i> ختمة جماعية</h2>
+<p class="cal-note">وزّعوا أجزاء المصحف الثلاثين بينكم: اختر الاسم ثم اضغط الجزء لحجزه، واضغطه مرة أخرى عند إتمامه.</p>
+<div class="kh-add"><input id="kg-name" class="names-q" type="text" maxlength="30" placeholder="اسم المشارك"><button class="btn kh-primary" id="kg-add" type="button">إضافة</button></div>
+<div class="kh-people" id="kg-people"></div>
+<div class="kh-legend"><span><i class="kh-dot free"></i> متاح</span><span><i class="kh-dot held"></i> محجوز</span><span><i class="kh-dot done"></i> مكتمل</span></div>
+<div class="kh-grid" id="kg-grid"></div>
+<p class="cal-note" id="kg-line"></p>
+<div class="k-btns"><button class="btn" id="kg-share" type="button">مشاركة الملخص</button><button class="btn neutral" id="kg-copy" type="button">نسخ الملخص</button></div></div>
+</main>
+<script src="js/icons.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/adhan.umd.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/khatmah.js"></script>
+</body></html>

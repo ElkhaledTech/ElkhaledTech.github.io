@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>مِرفاق - بطاقات التهنئة</title>
+    <meta name="theme-color" content="#0f172a">
+
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/v2.css">
+    <link rel="stylesheet" href="css/home2.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-right">
+        <img src="Mirfaq.png" alt="شعار مِرفاق" class="logo">
+        <span class="site-name">مِرفاق</span>
+    </div>
+    <div class="nav-left">
+        <a href="index.html">الرئيسية</a>
+        <a href="azkar.html">الأذكار</a>
+        <a href="tasbih.html">السبحة</a>
+        <a href="missed-prayers.html">الصلوات الفائتة</a>
+        <a href="settings.html">الإعدادات</a>
+    </div>
+</nav>
+
+<main class="page-main">
+<div class="card"><h2><i data-icon="gem"></i> بطاقات التهنئة</h2>
+<p class="cal-note">اختَر المناسبة والتصميم، وعدّل العبارة والاسم، ثم شارك البطاقة أو احفظها. الصورة تُنشأ على جهازك ولا يُرفع شيء.</p>
+
+<h3 class="cardx-h">١. اختَر المناسبة</h3>
+<div class="cardx-designs" id="c-designs"></div>
+
+<h3 class="cardx-h">٢. التصميم والمقاس</h3>
+<div class="cardx-row">
+<div class="cardx-f"><label for="c-theme">الألوان:</label><select id="c-theme" class="names-q"></select></div>
+<div class="cardx-f"><label for="c-size">المقاس:</label><select id="c-size" class="names-q"><option value="square">مربع (للمنشورات)</option><option value="story">طولي (للحالات)</option></select></div>
+</div>
+<div class="cardx-row" style="margin-top:10px">
+<div class="cardx-f"><label for="c-font">حجم خط العنوان:</label><input id="c-font" type="range" min="70" max="140" value="100" dir="ltr"></div>
+<div class="cardx-f"><label for="c-photo">خلفية من صورك (اختياري):</label><div class="kh-add"><input id="c-photo" type="file" accept="image/*" class="names-q" style="padding:10px"><button class="btn neutral" id="c-photo-x" type="button">إزالة</button></div></div>
+</div>
+
+<h3 class="cardx-h">٣. العبارة والاسم</h3>
+<label for="c-title">العنوان (اتركه فارغًا لعنوان المناسبة):</label><input id="c-title" class="names-q" type="text" maxlength="60" placeholder="مثال: عيد مبارك">
+<label for="c-sub">العبارة:</label><textarea id="c-sub" class="names-q" rows="2" maxlength="140" placeholder="اتركها فارغة لعبارة المناسبة"></textarea>
+<div class="cardx-row">
+<div class="cardx-f"><label for="c-to">إلى:</label><input id="c-to" class="names-q" type="text" maxlength="40" placeholder="اسم المُهنَّأ (اختياري)"></div>
+<div class="cardx-f"><label for="c-from">من:</label><input id="c-from" class="names-q" type="text" maxlength="40" placeholder="اسمك (اختياري)"></div>
+</div>
+
+<h3 class="cardx-h">٤. معاينة ومشاركة</h3>
+<canvas id="c-card" width="1080" height="1080" class="cardx-canvas"></canvas>
+<div class="k-btns"><button class="btn" id="c-share" type="button">مشاركة البطاقة</button><button class="btn neutral" id="c-save" type="button">حفظ الصورة</button></div></div>
+</main>
+<script src="js/icons.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/adhan.umd.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/cards.js"></script>
+</body></html>

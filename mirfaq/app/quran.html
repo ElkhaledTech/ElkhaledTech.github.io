@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>مِرفاق - المصحف</title>
+    <meta name="theme-color" content="#0f172a">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/v2.css">
+</head>
+<body class="mu-body">
+<script>try{if(JSON.parse(localStorage.getItem("mirfaq.settings")||"{}").simpleMode)document.body.classList.add("simple-mode")}catch(e){}</script>
+
+<nav class="navbar mu-chrome">
+    <div class="nav-right">
+        <img src="Mirfaq.png" alt="شعار مِرفاق" class="logo">
+        <span class="site-name">مِرفاق</span>
+    </div>
+    <div class="nav-left">
+        <a href="index.html">الرئيسية</a>
+        <a href="quran-audio.html">المصحف الصوتي</a>
+        <a href="khatmah.html">الختمة</a>
+        <a href="settings.html">الإعدادات</a>
+    </div>
+</nav>
+
+<main class="mu-main">
+  <div class="mu-topbar mu-chrome">
+    <div class="mu-topbar-r">
+      <strong id="mu-head-title">المصحف</strong>
+      <button class="mu-chipbtn" id="mu-resume" type="button" style="display:none"></button>
+    </div>
+    <div class="mu-topbar-l">
+      <select id="mu-reciter" class="mu-reciter" aria-label="القارئ"></select>
+      <button class="mu-iconbtn" id="mu-dl" type="button" aria-label="تنزيل السورة للاستماع دون اتصال"></button>
+      <button class="mu-iconbtn" id="mu-readmode" type="button" aria-label="وضع القراءة"><i data-icon="book"></i></button>
+    </div>
+  </div>
+
+  <div class="mu-frame">
+    <div class="mu-frame-in">
+      <div id="mu-page" class="mu-page" dir="rtl" data-noi18n="1"></div>
+    </div>
+    <div class="mu-footrow mu-chrome">
+      <button class="mu-iconbtn" id="mu-pgnext" type="button" aria-label="الصفحة السابقة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 6l6 6-6 6"/></svg></button>
+      <span id="mu-foot" class="mu-foot"></span>
+      <button class="mu-iconbtn" id="mu-pgprev" type="button" aria-label="الصفحة التالية"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 6l-6 6 6 6"/></svg></button>
+    </div>
+  </div>
+
+  <!-- المشغل -->
+  <div class="mu-player mu-chrome" id="mu-player" style="display:none">
+    <div class="mu-pl-row1">
+      <span id="mu-pl-title" class="mu-pl-title"></span>
+      <select id="mu-speed" class="mu-speed" aria-label="سرعة التلاوة">
+        <option value="0.75">٠٫٧٥×</option><option value="1">١×</option><option value="1.25">١٫٢٥×</option><option value="1.5">١٫٥×</option>
+      </select>
+    </div>
+    <div class="mu-pl-row2">
+      <button class="mu-iconbtn" id="mu-prev" type="button" aria-label="الآية السابقة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6"/></svg></button>
+      <button class="mu-iconbtn mu-playbtn" id="mu-play" type="button" aria-label="تشغيل/إيقاف"><i data-icon="play"></i></button>
+      <button class="mu-iconbtn" id="mu-next" type="button" aria-label="الآية التالية"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 6l6 6-6 6M5 6l6 6-6 6"/></svg></button>
+      <button class="mu-iconbtn" id="mu-stop" type="button" aria-label="إيقاف"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
+      <select id="mu-rep" class="mu-speed" aria-label="تكرار الآية" onchange="window.__muRep=this.value">
+        <option value="0">بدون تكرار</option><option value="3">تكرار ٣×</option><option value="5">تكرار ٥×</option><option value="7">تكرار ٧×</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- شريط التحكم السفلي -->
+  <button class="mu-ctl-t mu-chrome" id="mu-ctl-t" type="button"><i data-icon="index"></i> الانتقال: سورة · جزء · صفحة · آية</button>
+  <div class="mu-ctl mu-chrome" id="mu-ctl">
+    <div class="mu-seg" role="tablist">
+      <button type="button" class="on" data-t="surah" role="tab">سورة</button><button type="button" data-t="juz" role="tab">جزء</button><button type="button" data-t="page" role="tab">صفحة</button><button type="button" data-t="ayah" role="tab">آية</button>
+    </div>
+    <div class="mu-ctl-row" data-p="surah">
+      <select id="mu-j-surah" aria-label="اختر سورة"></select>
+    </div>
+    <div class="mu-ctl-row" data-p="juz" style="display:none">
+      <select id="mu-j-juz" aria-label="اختر جزءاً"></select>
+    </div>
+    <div class="mu-ctl-row" data-p="page" style="display:none">
+      <input id="mu-j-page" class="names-q" type="number" min="1" max="604" placeholder="رقم الصفحة (١–٦٠٤)">
+    </div>
+    <div class="mu-ctl-row" data-p="ayah" style="display:none">
+      <input id="mu-j-ayah" class="names-q" type="text" placeholder="آية محددة — مثال: 2:255">
+    </div>
+    <button class="btn kh-primary" id="mu-j-go" type="button">انتقال</button>
+  </div>
+</main>
+
+<!-- ورقة إجراءات الآية -->
+<div class="mu-sheet" id="mu-sheet" role="dialog" aria-modal="true">
+  <div class="mu-sheet-c">
+    <div class="mu-sheet-h"><strong id="mu-sheet-t"></strong><button class="mu-iconbtn" id="mu-sheet-x" type="button" aria-label="إغلاق">✕</button></div>
+    <button class="mu-sheet-it" id="mu-sh-tafsir" type="button"><i data-icon="book"></i> التفسير (يحتاج اتصالاً)</button>
+    <button class="mu-sheet-it" id="mu-sh-listen" type="button"><i data-icon="play"></i> استماع من هذه الآية</button>
+    <button class="mu-sheet-it" id="mu-sh-copy" type="button"><i data-icon="check"></i> نسخ الآية</button>
+    <button class="mu-sheet-it" id="mu-sh-mark" type="button"><i data-icon="star"></i> حفظ علامة</button>
+  </div>
+</div>
+
+<script src="js/icons.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/quran-surahs.js"></script>
+<script src="js/mushaf.js"></script>
+</body></html>

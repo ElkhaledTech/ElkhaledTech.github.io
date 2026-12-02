@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>مِرفاق - الصيام الفائت</title>
+    <meta name="theme-color" content="#0f172a">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/v2.css">
+    <link rel="stylesheet" href="css/home2.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-right">
+        <img src="Mirfaq.png" alt="شعار مِرفاق" class="logo">
+        <span class="site-name">مِرفاق</span>
+    </div>
+    <div class="nav-left">
+        <a href="index.html">الرئيسية</a>
+        <a href="azkar.html">الأذكار</a>
+        <a href="tasbih.html">السبحة</a>
+        <a href="missed-prayers.html">الصلوات الفائتة</a>
+        <a href="settings.html">الإعدادات</a>
+    </div>
+</nav>
+
+<main class="page-main">
+
+    <div class="card fq-hero">
+        <div class="fq-ring-wrap">
+            <div class="fq-ring" id="fq-ring"><div class="fq-ring-in"><b id="fq-pct">0%</b><small>قضيت</small></div></div>
+            <div class="fq-nums">
+                <div class="fq-num"><b id="fq-missed">0</b><span>يوم عليك</span></div>
+                <div class="fq-num"><b id="fq-done">0</b><span>يوم قضيته</span></div>
+            </div>
+        </div>
+        <p class="cal-note">بياناتك تُحفظ على جهازك فقط.</p>
+    </div>
+
+    <div class="card">
+        <h2><i data-icon="cloche"></i> تسجيل الأيام</h2>
+        <p class="cal-note">أضف الأيام التي فاتتك (من رمضان أو غيره)، وسجّل ما قضيته أولاً بأول.</p>
+        <div class="kh-step" id="fq-add">
+            <button data-n="1">١</button>
+            <button data-n="3">٣</button>
+            <button data-n="5">٥</button>
+            <button data-n="10">١٠</button>
+        </div>
+        <button class="btn fq-primary" id="fq-qada">قضيت يوماً (ما بقي: <span id="fq-left">0</span>)</button>
+        <div class="fq-row2">
+            <button class="btn small neutral" id="fq-undo-add">تراجع عن إضافة يوم</button>
+            <button class="btn small neutral" id="fq-undo-qada">تراجع عن قضاء يوم</button>
+        </div>
+    </div>
+
+    <div class="card" id="fq-calc-card">
+        <h2><i data-icon="calendar"></i> حاسبة القضاء</h2>
+        <p class="cal-note">حدد عدد الأيام ووتيرتك الأسبوعية، والحاسبة تخبرك متى تنتهي وهل يسبق رمضان القادم.</p>
+        <div class="fq-field"><label for="fq-in-days">الأيام المتبقية عليك:</label>
+            <input type="number" id="fq-in-days" min="0" max="365" inputmode="numeric"></div>
+        <div class="fq-field"><label for="fq-in-pace">وتيرة القضاء:</label>
+            <select id="fq-in-pace">
+                <option value="1">يوم واحد في الأسبوع</option>
+                <option value="2" selected>يومان في الأسبوع</option>
+                <option value="3">٣ أيام في الأسبوع</option>
+                <option value="7">كل يوم</option>
+            </select></div>
+        <div class="fq-result" id="fq-result"></div>
+        <button class="btn fq-primary" id="fq-plan-save">اعتمد هذه الخطة وذكّرني على الرئيسية</button>
+        <p class="cal-note" id="fq-plan-state" style="display:none"></p>
+    </div>
+
+    <div class="card">
+        <h2><i data-icon="scale"></i> القضاء والفدية</h2>
+        <p>من أفطر يوماً من رمضان بعذر فعليه قضاؤه قبل رمضان التالي ما استطاع، قال تعالى: «فَعِدَّةٌ مِنْ أَيَّامٍ أُخَرَ» (البقرة: 184).</p>
+        <p>ومن لا يقدر على الصيام أبداً لكبر أو مرض لا يرجى برؤه فعليه فدية إطعام مسكين عن كل يوم. ومن أخّر القضاء بلا عذر حتى دخل رمضان التالي فليسأل أهل العلم في حالته.</p>
+    </div>
+
+</main>
+
+<script src="js/icons.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/adhan.umd.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/fast-cheer.js"></script>
+<script src="js/fasting.js"></script>
+</body>
+</html>

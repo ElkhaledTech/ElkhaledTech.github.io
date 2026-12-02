@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>مِرفاق - الإعدادات</title>
+    <meta name="theme-color" content="#0f172a">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/v2.css">
+    <link rel="stylesheet" href="css/home2.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-right">
+        <img src="Mirfaq.png" alt="شعار مِرفاق" class="logo">
+        <span class="site-name">مِرفاق</span>
+    </div>
+    <div class="nav-left">
+        <a href="index.html">الرئيسية</a>
+        <a href="azkar.html">الأذكار</a>
+        <a href="tasbih.html">السبحة</a>
+        <a href="missed-prayers.html">الصلوات الفائتة</a>
+        <a href="settings.html" class="active">الإعدادات</a>
+    </div>
+</nav>
+
+<main class="page-main set-main" id="settings-main">
+
+    <!-- بحث في الإعدادات -->
+    <div class="sm-search" id="set-search-box">
+        <input id="sm-q" type="search" placeholder="ابحث في الإعدادات (مثال: إقامة، صوت، فجر)" aria-label="بحث في الإعدادات">
+        <small id="sm-qn"></small>
+    </div>
+
+    <!-- ١) أساسيات -->
+    <div class="card set-card" id="sm-card">
+        <h2><i data-icon="star"></i> أساسيات</h2>
+        <div class="set-row">
+            <div class="set-rl"><span class="set-rt">المدينة</span><small class="set-rd">تُحسب المواقيت على جهازك دون إنترنت</small></div>
+            <button type="button" class="mfui-btn set-city-open" id="set-city-open"><span id="set-city-name">...</span></button>
+        </div>
+        <div class="set-row">
+            <div class="set-rl"><span class="set-rt">تحديد الموقع تلقائياً</span><small class="set-rd loc-status" id="loc-status" aria-live="polite"></small></div>
+            <button class="btn small" id="loc-gps" type="button">حدد موقعي</button>
+        </div>
+        <div class="set-row">
+            <div class="set-rl"><span class="set-rt">الأذان عند دخول الوقت</span><small class="set-rd">تشغيل الأذان في التطبيق</small></div>
+            <input type="checkbox" id="set-adhan-on" class="set-sw" aria-label="الأذان عند دخول الوقت">
+        </div>
+        <div class="set-row">
+            <div class="set-rl"><span class="set-rt">دعاء بعد الأذان</span><small class="set-rd">يظهر على شاشة الأذان والرئيسية</small></div>
+            <input type="checkbox" id="sm-dua-cb" class="set-sw" aria-label="دعاء بعد الأذان">
+        </div>
+        <div class="set-row">
+            <div class="set-rl"><span class="set-rt">صوت الدعاء بعد الأذان</span></div>
+            <select id="set-dua-audio">
+                <option value="none">نص فقط</option>
+                <option value="short">قصير، بصوت الشيخ الشعراوي</option>
+                <option value="long">طويل، بصوت الشيخ الشعراوي</option>
+            </select>
+        </div>
+        <div class="set-row">
+            <div class="set-rl"><span class="set-rt">صوت الأذان</span></div>
+            <select id="set-adhan-sound"></select>
+        </div>
+        <div class="set-row">
+            <div class="set-rl"><span class="set-rt">مستوى الصوت</span><small class="set-rd">لكل الصلوات، فوق مستوى صوت المنبه في الهاتف</small></div>
+            <span class="set-vol"><input type="range" id="sm-vol-r" min="10" max="100" step="10"><span class="sm-vl" id="sm-vl">100%</span></span>
+        </div>
+        <div class="set-actions">
+            <button class="btn small" id="test-adhan" type="button">استمع إلى الأذان</button>
+            <button class="btn small neutral" id="stop-adhan-test" type="button">إيقاف</button>
+        </div>
+    </div>
+
+    <!-- ٢) الأذان والصوت -->
+    <div class="card set-card" id="setc-adhan">
+        <h2><i data-icon="bell"></i> الأذان والصوت</h2>
+        <div class="sm-status" id="sm-status"></div>
+        <div id="sm-fix-wrap"></div>
+
+        <div class="set-row">
+            <div class="set-rl"><span class="set-rt">نوع الأذان الافتراضي</span></div>
+            <select id="set-adhan-mode" data-seg>
+                <option value="full">أذان كامل</option>
+                <option value="takbeer">تكبير فقط</option>
+                <option value="tone">نغمة هادئة</option>
+                <option value="silent">إشعار صامت</option>
+            </select>
+        </div>
+        <div class="set-row">
+            <div class="set-rl"><span class="set-rt">أذان مختلف للفجر</span></div>
+            <select id="set-adhan-fajr"><option value="">نفس الأذان العام</option></select>
+        </div>
+        <div class="set-row">
+            <div class="set-rl"><span class="set-rt">الإقامة بعد الأذان</span><small class="set-rd">الافتراضي لكل الصلوات</small></div>
+            <select id="set-iqama">
+                <option value="0">بدون</option><option value="5">5 دقائق</option><option value="10">10 دقائق</option><option value="15">15 دقيقة</option><option value="20">20 دقيقة</option>
+            </select>
+        </div>
+
+        <h3 class="set-h3">إعداد كل صلاة على حدة</h3>
+        <p class="cal-note">لكل صلاة: تشغيل أو إيقاف، نوع الأذان، تنبيه قبله، إقامة بعده، وصوت مختلف إن أردت.</p>
+        <div id="prayer-cfg"></div>
+
+        <h3 class="set-h3">منبه الفجر الذكي</h3>
+        <div class="set-row">
+            <div class="set-rl"><span class="set-rt">تفعيل منبه الفجر</span><small class="set-rd">يرنّ حتى تحلّ التحدي (أندرويد)</small></div>
+            <input type="checkbox" id="set-fajr-alarm" class="set-sw" aria-label="منبه الفجر">
+        </div>
+        <div class="set-row">
+            <div class="set-rl"><span class="set-rt">طريقة الإيقاف</span></div>
+            <select id="set-fajr-ch" data-seg><option value="math">حل 3 مسائل حسابية</option><option value="shake">هزّ الهاتف 25 مرة</option></select>
+        </div>
+        <div class="set-row">
+            <div class="set-rl"><span class="set-rt">يرنّ بعد الأذان بـ</span></div>
+            <select id="set-fajr-off" data-seg><option value="0">وقت الأذان</option><option value="5">5 دقائق</option><option value="10">10 دقائق</option><option value="15">15 دقيقة</option></select>
+        </div>
+        <p class="cal-note">يمكنك إيقافه بعد 3 دقائق حتى لا تعلق الشاشة. قد تحتاج السماح بعرض الشاشة الكاملة. <a href="#" id="fs-open">فتح الإعداد</a></p>
+
+        <h3 class="set-h3">أثناء الأذان وبعده</h3>
+        <div class="set-row">
+            <div class="set-rl"><span class="set-rt">قلب الهاتف على وجهه يوقف الأذان</span><small class="set-rd">أندرويد فقط</small></div>
+            <input type="checkbox" id="set-flip" class="set-sw" aria-label="قلب الهاتف">
+        </div>
+        <div class="set-row">
+            <div class="set-rl"><span class="set-rt">كتم الهاتف بعد الأذان لمدة</span><small class="set-rd">أندرويد فقط</small></div>
+            <select id="set-silence">
+                <option value="0">بدون</option><option value="10">10 دقائق</option><option value="20">20 دقيقة</option><option value="30">30 دقيقة</option><option value="45">45 دقيقة</option>
+            </select>
+        </div>
+        <p class="cal-note" id="dnd-note" style="display:none">الكتم يحتاج إذن «عدم الإزعاج». <a href="#" id="dnd-open">منح الإذن</a></p>
+
+        <details class="set-details" id="native-alarms-wrap">
+            <summary>تشخيص الأذان في الخلفية (تطبيق أندرويد)</summary>
+            <div class="card" id="native-alarms-card" style="display:none">
+                <p class="cal-note">لكي يرنّ الأذان والتطبيق مغلق، فعّل الأذونات التالية. تُجدول المنبهات من مواقيت جهازك، وتُعاد جدولتها بعد إعادة التشغيل.</p>
+                <p>المنبهات الدقيقة: <strong id="perm-exact">...</strong></p>
+                <button class="btn" id="btn-perm-exact">ضبط المنبهات الدقيقة</button>
+                <p style="margin-top:12px">الإشعارات: <strong id="perm-notif">...</strong></p>
+                <button class="btn" id="btn-perm-notif">السماح بالإشعارات</button>
+                <p style="margin-top:12px">البطارية: <strong id="perm-battery">...</strong></p>
+                <button class="btn" id="btn-perm-battery">استثناء من تحسين البطارية</button>
+                <p style="margin-top:12px;font-size:0.85rem;line-height:1.7">بعض الهواتف (هواوي، هونر، شاومي، أوبو، سامسونج) توقف التطبيق في الخلفية فلا يرن الأذان. اسمح للتطبيق بالتشغيل التلقائي وبالعمل في الخلفية.</p>
+                <button class="btn" id="btn-perm-oem">فتح إعدادات التشغيل التلقائي</button>
+                <p style="margin-top:12px">الجدولة: <strong id="perm-sched">...</strong></p>
+                <p style="margin-top:6px;font-size:0.85rem;opacity:0.85" id="perm-sched-detail"></p>
+                <p style="margin-top:12px">الإشعار الدائم: <strong id="perm-ongoing" style="font-size:0.85rem;line-height:1.7;display:block">...</strong></p>
+                <p style="margin-top:12px">أخطاء الصفحات: <strong id="perm-jserr" style="font-size:0.8rem;line-height:1.7;display:block;direction:ltr;text-align:left">...</strong></p>
+                <p style="margin-top:12px">لوحة التحكم (الإعلان): <strong id="perm-cfg" style="font-size:0.85rem;line-height:1.7;display:block">...</strong></p>
+                <button class="btn" id="btn-cfg-now" style="margin-top:6px" onclick="window.mfFetchConfig&&mfFetchConfig();setTimeout(function(){try{renderAdhanDiag()}catch(e){}},3000)">تحديث إعدادات الإعلان الآن</button>
+                <button class="btn" id="btn-ads-reset" style="margin-top:6px" onclick="window.mfResetAds&&mfResetAds();this.textContent='تم، افتح الرئيسية';">إظهار الإعلان والنافذة من جديد</button>
+                <button class="btn" id="btn-test-alarm" style="margin-top:10px">اختبار الأذان بعد دقيقة</button>
+                <p id="test-alarm-msg" style="margin-top:8px;font-size:0.9rem;line-height:1.7;display:none"></p>
+                <details style="margin-top:12px">
+                    <summary style="cursor:pointer;font-size:0.9rem">سجل الأذان</summary>
+                    <pre id="diag-log" style="white-space:pre-wrap;font-size:0.78rem;line-height:1.6;margin-top:8px;opacity:0.85;direction:ltr;text-align:left"></pre>
+                </details>
+            </div>
+        </details>
+    </div>
+
+    <!-- ٣) الصلاة والمواقيت -->
+    <div class="card set-card" id="setc-prayer">
+        <h2><i data-icon="compass"></i> الصلاة والمواقيت</h2>
+        <div class="set-row">
+            <div class="set-rl"><span class="set-rt">طريقة الحساب</span></div>
+            <select id="set-method">
+                <option value="Egyptian">الهيئة المصرية العامة للمساحة</option>
+                <option value="MuslimWorldLeague">رابطة العالم الإسلامي</option>
+                <option value="UmmAlQura">أم القرى (مكة)</option>
+                <option value="Karachi">جامعة كراتشي</option>
+                <option value="NorthAmerica">أمريكا الشمالية (ISNA)</option>
+                <option value="Dubai">دبي</option>
+                <option value="MoonsightingCommittee">لجنة رؤية الهلال</option>
+                <option value="Kuwait">الكويت</option>
+                <option value="Qatar">قطر</option>
+                <option value="Singapore">سنغافورة</option>
+                <option value="Tehran">طهران</option>
+                <option value="Turkey">تركيا (ديانت)</option>
+            </select>
+        </div>
+        <div class="set-row">
+            <div class="set-rl"><span class="set-rt">المذهب</span><small class="set-rd">لحساب وقت العصر</small></div>
+            <select id="set-madhab" data-seg>
+                <option value="Shafi">الجمهور</option>
+                <option value="Hanafi">حنفي</option>
+            </select>
+        </div>
+        <div class="set-row">
+            <div class="set-rl"><span class="set-rt">عرض الوقت</span><small class="set-rd" id="dst-note"></small></div>
+            <select id="set-dst" data-seg>
+                <option value="auto">تلقائي</option>
+                <option value="egypt">توقيت القاهرة</option>
+                <option value="plus">يدوي: +1 ساعة</option>
+                <option value="minus">يدوي: -1 ساعة</option>
+            </select>
+        </div>
+        <p class="cal-note">أوقات الصلاة تُحسب فلكياً وتبقى صحيحة بغض النظر عن تغيير الساعة، وأذان أندرويد يُجدول بالوقت الفعلي فلا يتأثر.</p>
+        <div class="set-row">
+            <div class="set-rl"><span class="set-rt">وضع العذر الشرعي</span><small class="set-rd">يوقف تتبع الصلوات والفوائت مؤقتاً</small></div>
+            <input type="checkbox" id="set-women" class="set-sw" aria-label="وضع العذر الشرعي">
+        </div>
+
+        <details class="set-details">
+            <summary>ضبط متقدم للحساب والموقع</summary>
+            <div class="set-row">
+                <div class="set-rl"><span class="set-rt">قاعدة المناطق عالية خط العرض</span></div>
+                <select id="set-highlat" data-seg>
+                    <option value="auto">تلقائي</option>
+                    <option value="MiddleOfTheNight">منتصف الليل</option>
+                    <option value="SeventhOfTheNight">سُبع الليل</option>
+                    <option value="TwilightAngle">زاوية الشفق</option>
+                </select>
+            </div>
+            <div class="set-row">
+                <div class="set-rl"><span class="set-rt">زاوية الفجر</span><small class="set-rd">اختياري، مثال 19.5 — لا تغيّره إلا إن كنت تتبع جهة محددة</small></div>
+                <input type="text" id="set-fajr-angle" class="set-num" inputmode="decimal" placeholder="افتراضي">
+            </div>
+            <div class="set-row">
+                <div class="set-rl"><span class="set-rt">زاوية العشاء</span><small class="set-rd">اختياري، مثال 17.5</small></div>
+                <input type="text" id="set-isha-angle" class="set-num" inputmode="decimal" placeholder="افتراضي">
+            </div>
+            <div class="set-row">
+                <div class="set-rl"><span class="set-rt">إحداثيات يدوية</span><small class="set-rd">تلغي اختيار المدينة</small></div>
+                <span class="set-latlon">
+                    <input type="text" id="set-lat" inputmode="decimal" placeholder="خط العرض">
+                    <input type="text" id="set-lon" inputmode="decimal" placeholder="خط الطول">
+                </span>
+            </div>
+            <!-- قائمة المدن الكاملة (مخفية؛ يملؤها settings.js وتختار منها ورقة المدينة) -->
+            <select id="set-city" style="display:none" aria-hidden="true"></select>
+        </details>
+    </div>
+
+    <!-- ٤) الإشعارات والتذكيرات -->
+    <div class="card set-card" id="setc-notif">
+        <h2><i data-icon="alarm"></i> الإشعارات والتذكيرات</h2>
+        <div class="set-row web-only">
+            <div class="set-rl"><span class="set-rt">إشعارات التنبيه</span><small class="set-rd">تحتاج إذن المتصفح</small></div>
+            <input type="checkbox" id="set-notifications" class="set-sw" aria-label="إشعارات التنبيه">
+        </div>
+        <div class="set-row">
+            <div class="set-rl"><span class="set-rt">تنبيه قبل الأذان بـ</span></div>
+            <select id="set-pre-reminder">
+                <option value="0">بدون تنبيه</option>
+                <option value="5">5 دقائق</option>
+                <option value="10">10 دقائق</option>
+                <option value="15">15 دقيقة</option>
+                <option value="30">30 دقيقة</option>
+            </select>
+        </div>
+        <div class="set-row">
+            <div class="set-rl"><span class="set-rt">تذكير صلاة الضحى</span><small class="set-rd">بعد الشروق بنحو 20 دقيقة</small></div>
+            <input type="checkbox" id="set-x-duha" class="set-sw" aria-label="تذكير الضحى">
+        </div>
+        <div class="set-row">
+            <div class="set-rl"><span class="set-rt">تذكير قيام الليل</span><small class="set-rd">بداية الثلث الأخير</small></div>
+            <input type="checkbox" id="set-x-qiyam" class="set-sw" aria-label="تذكير قيام الليل">
+        </div>
+        <div class="set-row">
+            <div class="set-rl"><span class="set-rt">تذكير يوم الجمعة</span><small class="set-rd">الصلاة على النبي ﷺ وسورة الكهف</small></div>
+            <input type="checkbox" id="set-x-fri" class="set-sw" aria-label="تذكير الجمعة">
+        </div>
+        <p class="cal-note">هذه التذكيرات تعمل كإشعارات في تطبيق أندرويد، وتُحسب من مواقيتك المحفوظة.</p>
+        <div class="set-row">
+            <div class="set-rl"><span class="set-rt">اقتراح أذكار الصباح والمساء عند فتح التطبيق</span></div>
+            <input type="checkbox" id="set-auto-azkar" class="set-sw" aria-label="اقتراح الأذكار">
+        </div>
+        <div class="set-row">
+            <div class="set-rl"><span class="set-rt">تذكير «هل صليت؟» بعد الأذان بـ</span><small class="set-rd">يتوقف إذا سجّلت الصلاة</small></div>
+            <select id="set-nag">
+                <option value="0">بدون</option><option value="5">5 دقائق</option><option value="10">10 دقائق</option><option value="15">15 دقيقة</option><option value="20">20 دقيقة</option><option value="30">30 دقيقة</option>
+            </select>
+        </div>
+        <div class="set-row">
+            <div class="set-rl"><span class="set-rt">تنبيه أذكار بعد الصلاة بعد الأذان بـ</span></div>
+            <select id="set-post-azkar" data-seg>
+                <option value="0">بدون</option><option value="15">15 دقيقة</option><option value="25">25 دقيقة</option><option value="35">35 دقيقة</option>
+            </select>
+        </div>
+
+        <h3 class="set-h3">رمضان</h3>
+        <div class="set-row">
+            <div class="set-rl"><span class="set-rt">منبه السحور قبل الفجر بـ</span></div>
+            <select id="set-suhoor" data-seg><option value="0">بدون</option><option value="30">30 دقيقة</option><option value="45">45 دقيقة</option><option value="60">ساعة</option></select>
+        </div>
+        <div class="set-row">
+            <div class="set-rl"><span class="set-rt">تنبيه قبل الإفطار بـ</span></div>
+            <select id="set-iftar" data-seg><option value="0">بدون</option><option value="10">10 دقائق</option><option value="15">15 دقيقة</option><option value="30">30 دقيقة</option></select>
+        </div>
+
+        <h3 class="set-h3">أخرى</h3>
+        <div class="set-row">
+            <div class="set-rl"><span class="set-rt">عدّ التسبيح بأزرار الصوت</span><small class="set-rd">أندرويد</small></div>
+            <input type="checkbox" id="set-voltasbih" class="set-sw" aria-label="عد التسبيح بأزرار الصوت">
+        </div>
+
+        <!-- بطاقة التنبيهات الصوتية الناطقة (تظهر عند توفر الحزم الصوتية) -->
+        <div id="voice-card" style="display:none">
+            <h3 class="set-h3">تنبيهات صوتية ناطقة</h3>
+            <p class="cal-note">مقاطع قصيرة مضمّنة في التطبيق تعمل بلا إنترنت. الأصوات مولّدة آلياً وليست تسجيل قارئ.</p>
+            <div class="set-row">
+                <div class="set-rl"><span class="set-rt">الصوت</span></div>
+                <select id="set-voice"><option value="">بدون</option></select>
+            </div>
+            <div id="voice-cfg"></div>
+            <div class="set-row">
+                <div class="set-rl"><span class="set-rt">قبل الشروق</span></div>
+                <select id="set-vx-sunrise"><option value="0">بدون</option><option value="10">10 دقائق</option><option value="15">15 دقيقة</option><option value="20">20 دقيقة</option><option value="30">30 دقيقة</option></select>
+            </div>
+            <div class="set-row"><div class="set-rl"><span class="set-rt">بصوت ناطق: قيام الليل</span></div><input type="checkbox" id="set-vx-qiyam" class="set-sw"></div>
+            <div class="set-row"><div class="set-rl"><span class="set-rt">بصوت ناطق: الضحى</span></div><input type="checkbox" id="set-vx-duha" class="set-sw"></div>
+            <div class="set-row"><div class="set-rl"><span class="set-rt">بصوت ناطق: يوم الجمعة</span></div><input type="checkbox" id="set-vx-friday" class="set-sw"></div>
+            <div class="set-row"><div class="set-rl"><span class="set-rt">بصوت ناطق: «استعدوا للإقامة»</span></div><input type="checkbox" id="set-vx-iqama" class="set-sw"></div>
+            <div class="set-actions"><button class="btn small" id="voice-test" type="button">تجربة الصوت</button></div>
+        </div>
+    </div>
+
+    <!-- ٥) المظهر والخلفية -->
+    <div class="card set-card" id="setc-look">
+        <h2><i data-icon="sparkle"></i> المظهر والخلفية</h2>
+        <div class="set-row">
+            <div class="set-rl"><span class="set-rt">المظهر</span></div>
+            <select id="set-theme" data-seg>
+                <option value="light">نهاري</option>
+                <option value="dark">ليلي</option>
+            </select>
+        </div>
+        <div class="set-row">
+            <div class="set-rl"><span class="set-rt">ضبط التاريخ الهجري</span></div>
+            <select id="set-hijri" data-seg>
+                <option value="-1">يوم أقل</option>
+                <option value="0">بدون تعديل</option>
+                <option value="1">يوم زيادة</option>
+            </select>
+        </div>
+        <div id="wallpaper-card">
+            <h3 class="set-h3">خلفية التطبيق</h3>
+            <p class="cal-note">اختر خلفية هادئة تظهر خلف الصفحات. تُحفظ على جهازك فقط وتُطبَّق فوراً، وتُستثنى صفحة المصحف للقراءة الصافية.</p>
+            <div class="wp-grid" id="wp-grid"></div>
+        </div>
+    </div>
+
+    <!-- ٦) البيانات والنسخ الاحتياطي -->
+    <div class="card set-card" id="setc-data">
+        <h2><i data-icon="gear"></i> البيانات والنسخ الاحتياطي</h2>
+        <p class="cal-note">كل بياناتك محفوظة على جهازك فقط، ولا تُرسل لأي مكان.</p>
+        <div id="backup-slot"></div>
+        <div class="set-row">
+            <div class="set-rl"><span class="set-rt">مسح كل البيانات</span><small class="set-rd">سجل الصلوات والسبحة والفوائت والإعدادات</small></div>
+            <button class="btn danger" id="reset-data">مسح</button>
+        </div>
+    </div>
+
+    <!-- ٧) عن التطبيق -->
+    <div class="card set-card" id="setc-about">
+        <h2><i data-icon="rosette"></i> عن التطبيق</h2>
+        <p class="cal-note">مِرفاق: مواقيت الصلاة والأذكار ورفيق العبادة اليومي. مجاني بالكامل وبلا إعلانات، وتُحسب المواقيت على جهازك دون إنترنت.</p>
+        <div class="set-actions">
+            <a class="btn small neutral" href="missed-prayers.html">الصلوات الفائتة</a>
+            <a class="btn small neutral" href="donate.html">دعم التطبيق</a>
+        </div>
+    </div>
+
+    <!-- حفظ (مخفي؛ يضغطه شريط الحفظ الثابت) -->
+    <div style="display:none">
+        <button class="btn" id="save-settings">حفظ الإعدادات</button>
+        <button class="btn" id="save-settings-2">حفظ الإعدادات</button>
+        <span id="settings-saved"></span>
+    </div>
+</main>
+
+<script src="js/icons.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/adhan.umd.js"></script>
+<script src="js/data.js"></script>
+<script src="js/cities-gov.js"></script>
+<script src="js/main.js"></script>
+<script src="js/native.js"></script>
+<script src="js/wallpapers.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/settings-extra.js"></script>
+<script src="js/settings-prayers.js"></script>
+<script src="js/location.js"></script>
+<script src="js/settings-layout.js"></script>
+<script src="js/settings-search.js"></script>
+<p id="set-version" style="text-align:center;font-size:0.8rem;opacity:0.6;margin:18px 0 4px">مِرفاق · الإصدار 4.3.3</p>
+<script src="js/pre-sound.js"></script>
+<script src="js/display-settings.js"></script>
+</body>
+</html>

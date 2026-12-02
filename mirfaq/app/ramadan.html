@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>مِرفاق - إمساكية رمضان</title>
+    <meta name="theme-color" content="#0f172a">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/v2.css">
+    <link rel="stylesheet" href="css/home2.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-right">
+        <img src="Mirfaq.png" alt="شعار مِرفاق" class="logo">
+        <span class="site-name">مِرفاق</span>
+    </div>
+    <div class="nav-left">
+        <a href="index.html">الرئيسية</a>
+        <a href="azkar.html">الأذكار</a>
+        <a href="tasbih.html">السبحة</a>
+        <a href="missed-prayers.html">الصلوات الفائتة</a>
+        <a href="settings.html">الإعدادات</a>
+    </div>
+</nav>
+<main class="page-main">
+<section class="ram-hero" id="ram-hero" aria-label="عدّاد رمضان">
+  <div class="ram-sky" aria-hidden="true"><i style="--x:12%;--y:18%;--d:0s"></i><i style="--x:30%;--y:8%;--d:.8s"></i><i style="--x:52%;--y:22%;--d:1.6s"></i><i style="--x:74%;--y:10%;--d:.4s"></i><i style="--x:88%;--y:26%;--d:1.2s"></i><i style="--x:20%;--y:44%;--d:2s"></i><i style="--x:64%;--y:48%;--d:.2s"></i><i style="--x:92%;--y:56%;--d:1s"></i></div>
+  <svg class="ram-moon" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="rmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e7b8"/><stop offset="1" stop-color="#c9a24a"/></linearGradient></defs><path fill="url(#rmg)" d="M42 8a24 24 0 1 0 14 40 20 20 0 0 1-14-40z"/></svg>
+  <svg class="ram-lantern" viewBox="0 0 40 70" aria-hidden="true"><path d="M20 0v10" stroke="#e6c878" stroke-width="2" fill="none"/><path fill="#c9a24a" d="M12 10h16l3 6H9z"/><path fill="#f6d77a" opacity=".92" d="M10 16h20l2 30H8z"/><path fill="#c9a24a" d="M8 46h24l-3 8H11z"/><path fill="#e6c878" d="M16 54h8l-2 8h-4z"/><ellipse class="ram-glow" cx="20" cy="31" rx="5" ry="9" fill="#fff6d6"/></svg>
+  <h1 class="ram-h1" id="ram-h-title">رمضان</h1>
+  <p class="ram-sub" id="ram-h-sub"></p>
+  <div class="ram-cd" dir="rtl">
+    <div class="ram-cell" id="ram-days-cell"><b id="ram-d">0</b><span>يوم</span></div>
+    <div class="ram-cell"><b id="ram-hh">00</b><span>ساعة</span></div>
+    <div class="ram-cell"><b id="ram-mm">00</b><span>دقيقة</span></div>
+    <div class="ram-cell"><b id="ram-ss">00</b><span>ثانية</span></div>
+  </div>
+  <p class="ram-note" id="ram-h-note"></p>
+  <p class="ram-fine">الموعد تقديري بتقويم أم القرى، وقد يختلف يوماً. تعلن دار الإفتاء المصرية بداية الشهر برؤية الهلال ليلة ٢٩ شعبان.</p>
+  <div class="ram-actions"><a class="btn small" href="plans.html">ابدأ خطة ختمة</a><a class="btn small neutral" href="#ram-body">الإمساكية</a></div>
+</section>
+<div class="card"><h2><i data-icon="moon"></i> <span id="ram-title">إمساكية رمضان</span></h2>
+<p class="cal-note" id="ram-loc"></p>
+<p class="cal-note">الأوقات محسوبة على جهازك بحسب مدينتك وطريقة الحساب في الإعدادات. بداية الشهر تُحسب بتقويم أم القرى وقد تختلف يوماً عن رؤية الهلال في بلدك، فاعتمد إعلان دار الإفتاء. اضبط منبه السحور وتنبيه الإفطار من الإعدادات.</p>
+<p style="font-weight:700">أيام الصيام المسجّلة: <span id="ram-count">0</span></p>
+<div style="overflow-x:auto"><table class="ram-table"><thead><tr><th>#</th><th>اليوم</th><th>إمساك</th><th>الفجر</th><th>المغرب</th><th>صمت</th></tr></thead><tbody id="ram-body"></tbody></table></div></div>
+<div class="card ram-dua-sec"><h2><i data-icon="moon"></i> أذكار الصائم وأدعيته</h2>
+<p class="cal-note">أدعية مأثورة ثابتة، بمصدرها. اختر ما يناسبك وردّده بخشوع.</p>
+<div class="ram-dua"><h3>عند رؤية الهلال</h3><p class="mood-d">اللَّهُمَّ أَهْلِلْهُ عَلَيْنَا بِالْأَمْنِ وَالْإِيمَانِ، وَالسَّلَامَةِ وَالْإِسْلَامِ، رَبِّي وَرَبُّكَ اللَّهُ</p><small class="cal-note">رواه الترمذي وابن ماجه، وحسّنه الألباني</small></div>
+<div class="ram-dua"><h3>دعاء الإفطار</h3><p class="mood-d">ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ</p><small class="cal-note">رواه أبو داود، وحسّنه الألباني</small></div>
+<div class="ram-dua"><p class="mood-d">اللَّهُمَّ لَكَ صُمْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ</p><small class="cal-note">رواه أبو داود، وحسّنه الألباني</small></div>
+<div class="ram-dua"><h3>في ليلة القدر</h3><p class="mood-d">اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي</p><small class="cal-note">رواه الترمذي وابن ماجه، وصحّحه الألباني</small></div>
+<div class="ram-dua"><h3>إذا سابَّه أحد أو شاتمه</h3><p class="mood-d">إِنِّي صَائِمٌ إِنِّي صَائِمٌ</p><small class="cal-note">متفق عليه، في حديث «وإذا كان يومُ صومِ أحدِكم فلا يَرفُثْ... فليقل: إني امرؤٌ صائم»</small></div>
+</div>
+<style>
+.ram-dua-sec{padding-bottom:8px}
+.ram-dua{border-inline-start:3px solid rgba(201,162,74,.75);background:linear-gradient(135deg,rgba(201,162,74,.08),rgba(201,162,74,.02));border-radius:12px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.ram-dua h3{margin:0 0 6px;font-size:1rem;color:#8a6d1f}
+.ram-dua .mood-d{margin:4px 0;font-size:1.18rem;line-height:2.2;font-weight:600}
+.ram-dua small{display:block;margin-top:6px}
+.ram-table{width:100%;border-collapse:collapse;font-size:.92rem;text-align:center}.ram-table th,.ram-table td{padding:7px 4px;border-bottom:1px solid rgba(128,128,128,.25)}.ram-table tr.ram-today{background:rgba(201,162,74,.22);font-weight:700}.ram-fast{width:20px;height:20px}.mood-d{font-size:1.15rem;line-height:2.1}</style>
+</main>
+<script src="js/icons.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/adhan.umd.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/azkar-cats.js"></script>
+<script src="js/hijri.js"></script>
+<script src="js/extra-pages.js"></script>
+<script src="js/ramadan-hero.js"></script>
+
+</body>
+</html>
