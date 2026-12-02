@@ -144,6 +144,15 @@ document.addEventListener("DOMContentLoaded", () => {
     stopBtn.addEventListener("click", () => { if (isNativeApp()) { try { window.MirfaqAndroid.stopAdhan(); } catch (e) {} } stopAdhan(); });
 
     saveBtn.addEventListener("click", () => { try { doSave(); } catch (e) { window.__mfSaveErr = "خطأ أثناء الحفظ: " + (e && e.message); try { msg.textContent = window.__mfSaveErr; msg.style.display = "block"; } catch (x) {} } });
+    // 4.3.4: حفظ تلقائي عند أي تغيير — كان أي تعديل يضيع بالكامل إن لم يضغط المستخدم «حفظ الإعدادات»
+    const __mainEl = document.getElementById("settings-main");
+    if (__mainEl) {
+        let __autoT = null;
+        __mainEl.addEventListener("change", () => {
+            clearTimeout(__autoT);
+            __autoT = setTimeout(() => { try { saveBtn.click(); } catch (e) {} }, 700);
+        });
+    }
     function doSave() {
         const ns = loadSettings();
         const prevCity = ns.cityIndex;
@@ -189,19 +198,30 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!ns.womenMode) ns.womenSince = null;
         ns.volumeTasbih = $("set-voltasbih").checked;
         const clamp = (v) => Math.max(-30, Math.min(30, Math.round(Number(v) || 0)));
-        ns.adj = { fajr: 0, sunrise: clamp($("c-adj-sunrise").value), dhuhr: 0, asr: 0, maghrib: 0, isha: 0 };
-        ns.prayerCfg = {};
-        ns.adhanSoundBy = {};
-        document.querySelectorAll(".pcfg").forEach((d) => {
-            const sv = d.querySelector(".c-snd").value; if (sv) ns.adhanSoundBy[d.dataset.k] = sv;
-            const k = d.dataset.k, c = {};
-            c.on = d.querySelector(".c-on").checked;
-            const m = d.querySelector(".c-mode").value; if (m) c.mode = m;
-            const pr = d.querySelector(".c-pre").value; if (pr !== "") c.pre = Number(pr);
-            const iq = d.querySelector(".c-iq").value; if (iq !== "") c.iqama = Number(iq);
-            ns.adj[k] = clamp(d.querySelector(".c-adj").value);
-            if (!c.on || c.mode || "pre" in c || "iqama" in c) ns.prayerCfg[k] = c;
-        });
+        // 4.3.4: لا نمسح تخصيص الصلوات إذا لم تكن صفوفها موجودة في الصفحة (أي خطأ عرض كان يصفّر كل تخصيص الصلوات عند الحفظ)
+        const pcRows = document.querySelectorAll(".pcfg");
+        // 4.3.4: تعديلات الدقائق لكل صلاة كانت تُصفَّر عند كل حفظ لأن حقولها مخفية؛ نحفظ القديم إن كان الحقل غير ظاهر
+        const prevAdj = Object.assign({}, ns.adj || {});
+        const sunEl = $("c-adj-sunrise");
+        const sunAdj = (sunEl && sunEl.offsetParent !== null) ? clamp(sunEl.value) : (prevAdj.sunrise || 0);
+        if (pcRows.length) {
+            ns.adj = Object.assign({}, prevAdj, { fajr: 0, sunrise: sunAdj, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 });
+            ns.prayerCfg = {};
+            ns.adhanSoundBy = {};
+            pcRows.forEach((d) => {
+                const sv = d.querySelector(".c-snd").value; if (sv) ns.adhanSoundBy[d.dataset.k] = sv;
+                const k = d.dataset.k, c = {};
+                c.on = d.querySelector(".c-on").checked;
+                const m = d.querySelector(".c-mode").value; if (m) c.mode = m;
+                const pr = d.querySelector(".c-pre").value; if (pr !== "") c.pre = Number(pr);
+                const iq = d.querySelector(".c-iq").value; if (iq !== "") c.iqama = Number(iq);
+                const adjEl = d.querySelector(".c-adj");
+                ns.adj[k] = (adjEl && adjEl.offsetParent !== null) ? clamp(adjEl.value) : (prevAdj[k] || 0);
+                if (!c.on || c.mode || "pre" in c || "iqama" in c) ns.prayerCfg[k] = c;
+            });
+        } else {
+            ns.adj = Object.assign({}, ns.adj || {}, { sunrise: sunAdj });
+        }
         const lat = parseFloat(latInput.value);
         const lon = parseFloat(lonInput.value);
         if (!isNaN(lat) && !isNaN(lon)) {

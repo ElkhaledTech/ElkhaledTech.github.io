@@ -1,0 +1,157 @@
+/* =========================================
+   صفحة الصدقة والتبرع — تصميم مُحسَّن (طبقة فوق v2/home2)
+========================================= */
+
+.donate-main { padding-top: 4px; }
+
+/* ===== الترويسة ===== */
+.dn-hero {
+    position: relative;
+    overflow: hidden;
+    text-align: start !important;
+    padding: 18px 18px 16px !important;
+    border-radius: var(--r) !important;
+}
+.dn-hero::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: radial-gradient(420px 200px at 88% -20%, rgba(231, 207, 143, .22), transparent 65%);
+    pointer-events: none;
+}
+.dn-hero .dn-ico {
+    width: 52px; height: 52px; margin: 0 0 12px; border-radius: 16px;
+    background: linear-gradient(135deg, #c9a24a, #e7cf8f);
+    display: grid; place-items: center; position: relative; z-index: 1;
+}
+.dn-hero h2 {
+    position: relative; z-index: 1;
+    font-size: 1.25rem !important; margin: 0 0 6px !important; text-align: start !important;
+}
+.dn-hero p {
+    position: relative; z-index: 1;
+    margin: 0 !important; font-size: .84rem !important; line-height: 1.9 !important;
+    color: rgba(255, 255, 255, .84) !important;
+}
+
+/* ===== ترويسات الأقسام ===== */
+.dn-camp-head, .dn-dir-head {
+    text-align: start !important;
+    padding: 16px !important;
+}
+.dn-camp-head h2, .dn-dir-head h2 {
+    display: flex; align-items: center; gap: 9px;
+    font-size: 1.05rem !important; margin: 0 0 6px !important;
+}
+.dn-camp-head h2 .mf-icon, .dn-dir-head h2 .mf-icon { color: var(--gold); }
+.dn-camp-intro, .dn-dir-head p {
+    margin: 0 !important; font-size: .82rem !important; line-height: 1.95 !important;
+    color: var(--ink-soft) !important; font-weight: 500 !important;
+}
+
+/* ===== بطاقة الحملة ===== */
+.dn-camp {
+    position: relative;
+    padding: 14px 16px !important;
+    border-radius: 18px !important;
+}
+.dn-camp-t { align-items: center; gap: 10px; }
+.dn-camp-ic {
+    flex: 0 0 auto; width: 38px; height: 38px; border-radius: 12px;
+    display: grid; place-items: center;
+    background: rgba(201, 162, 74, .16); color: var(--gold);
+}
+.dn-camp-t strong { font-size: 1rem !important; }
+.dn-code {
+    font-family: inherit; border: 1px solid rgba(201, 162, 74, .5);
+    background: rgba(201, 162, 74, .16) !important; color: #7a5a12 !important;
+    font-weight: 800; padding: 6px 12px; border-radius: 999px; font-size: .74rem;
+    cursor: pointer; white-space: nowrap;
+}
+.dn-code:active { transform: scale(.97); }
+.dn-camp p { font-size: .84rem !important; color: var(--ink-soft); margin: 8px 0 0 !important; line-height: 1.85 !important; }
+
+/* ===== خطوات التحويل ===== */
+.dn-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 4px; }
+.dn-step-i {
+    background: rgba(28, 154, 120, .09);
+    border: 1px solid var(--line);
+    border-radius: 14px; padding: 10px 8px; text-align: center;
+}
+.dn-step-i b {
+    display: block; font-size: .95rem; color: var(--emerald-700);
+    margin-bottom: 4px;
+}
+.dn-step-i span { font-size: .7rem; line-height: 1.6; color: var(--ink-soft); display: block; }
+
+/* ===== أرقام التحويل ===== */
+.dn-how { padding: 16px !important; border-radius: 18px !important; }
+.dn-how h3 { font-size: 1rem !important; display: flex; align-items: center; gap: 8px; }
+.dn-how h3 .mf-icon { color: var(--gold); }
+.dn-lab { font-size: .76rem; font-weight: 700; color: var(--ink-soft) !important; margin: 14px 0 6px !important; }
+.dn-num {
+    padding: 10px 12px !important;
+    border-radius: 14px !important;
+    background: rgba(201, 162, 74, .1) !important;
+    border: 1px dashed rgba(201, 162, 74, .55) !important;
+    gap: 8px;
+}
+.dn-num span { font-size: 1.18rem !important; letter-spacing: .5px; }
+.dn-num .btn { border-radius: 11px !important; font-size: .74rem !important; padding: 8px 12px !important; white-space: nowrap; }
+
+/* ===== دليل الجهات ===== */
+.dn-ghead {
+    display: flex; align-items: center; gap: 9px;
+    margin: 18px 2px 10px;
+}
+.dn-ghead .mf-icon { color: var(--gold); flex: 0 0 auto; }
+.dn-ghead b { font-size: .95rem; color: var(--ink); }
+.dn-ghead .dn-gn {
+    margin-inline-start: auto; font-size: .7rem; font-weight: 800;
+    color: var(--ink-soft); border: 1px solid var(--line);
+    border-radius: 999px; padding: 4px 10px; background: var(--card);
+}
+.dn-ch { padding: 14px 16px !important; border-radius: 18px !important; }
+.dn-ch-top { gap: 10px; }
+.dn-ch-top strong { font-size: .94rem !important; }
+.dn-logo { flex: 0 0 46px; width: 46px; height: 46px; border-radius: 13px; }
+.dn-logo.mono { font-size: 1.1rem; }
+.dn-chrow { margin: 10px 0 0 !important; }
+.dn-chrow small { font-size: .72rem; }
+.dn-chline { padding: 8px 10px !important; border-radius: 12px !important; gap: 6px; }
+.dn-chv { font-size: .95rem !important; }
+.dn-chline .btn { font-size: .72rem !important; padding: 6px 10px !important; border-radius: 10px !important; }
+.dn-chlink {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 10px !important; border-radius: 11px !important;
+    font-size: .76rem !important; padding: 8px 13px !important;
+    background: transparent !important; color: var(--emerald-700) !important;
+    border: 1px solid rgba(28, 154, 120, .45) !important;
+    text-decoration: none;
+}
+body.dark .dn-chlink { color: var(--mint) !important; border-color: rgba(127, 224, 189, .4) !important; }
+.dn-chnote { font-size: .74rem !important; }
+
+/* ===== تنبيه القناة ===== */
+.dn-channel {
+    border-radius: 15px !important;
+    padding: 13px 14px !important;
+    background: rgba(201, 162, 74, .12) !important;
+    border: 1px solid rgba(201, 162, 74, .45) !important;
+}
+.dn-channel strong { font-size: .88rem !important; }
+.dn-channel span { font-size: .78rem !important; line-height: 1.85 !important; color: var(--ink-soft) !important; }
+
+/* ===== الوضع الليلي ===== */
+body.dark .dn-code { color: var(--gold-soft) !important; border-color: rgba(231, 207, 143, .45); background: rgba(231, 207, 143, .14) !important; }
+body.dark .dn-step-i { background: rgba(127, 224, 189, .08); }
+body.dark .dn-step-i b { color: var(--mint); }
+body.dark .dn-num { background: rgba(231, 207, 143, .08) !important; border-color: rgba(231, 207, 143, .4) !important; }
+body.dark .dn-num span, body.dark .dn-chv { color: var(--mint) !important; }
+body.dark .dn-camp-ic { background: rgba(231, 207, 143, .14); color: var(--gold-soft); }
+body.dark .dn-channel strong { color: var(--gold-soft) !important; }
+body.dark .dn-channel span { color: #cfe3db !important; }
+body.dark .dn-ghead b { color: var(--ink); }
+
+/* ===== الوضع المبسّط ===== */
+body.simple-mode .dn-hero::after { display: none; }
+body.simple-mode .dn-camp-ic, body.simple-mode .dn-logo { background: transparent !important; }

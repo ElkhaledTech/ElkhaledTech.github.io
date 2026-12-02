@@ -1,0 +1,146 @@
+/* =========================================
+   صفحة الأذكار — تحسين العرض (طبقة فوق v2)
+========================================= */
+
+/* ===== ترويسة الصفحة ===== */
+.azkar-search.az-hero {
+    max-width: 900px;
+    margin: 14px auto 6px;
+    padding: 16px;
+    border-radius: var(--r);
+}
+.az-hero-top { display: flex; align-items: center; gap: 12px; }
+.az-hero-ic {
+    flex: 0 0 auto; width: 46px; height: 46px; border-radius: 15px;
+    display: grid; place-items: center;
+    background: rgba(201, 162, 74, .16); color: var(--gold);
+}
+.az-hero-tx h1 { margin: 0 0 3px; font-size: 1.12rem; color: var(--ink); }
+.az-hero-tx p { margin: 0; font-size: .78rem; line-height: 1.7; color: var(--ink-soft); }
+
+.az-now {
+    display: flex; align-items: center; gap: 8px; width: 100%;
+    margin-top: 13px; padding: 10px 13px; border-radius: 14px;
+    border: 1px solid rgba(201, 162, 74, .38);
+    background: linear-gradient(180deg, rgba(201, 162, 74, .14), rgba(201, 162, 74, .05));
+    font-family: inherit; font-size: .82rem; color: var(--ink); cursor: pointer;
+}
+.az-now .az-now-l { color: var(--ink-soft); font-size: .74rem; }
+.az-now b { font-size: .86rem; color: var(--ink); }
+.az-now .az-now-go {
+    margin-inline-start: auto; font-size: .72rem; font-weight: 800;
+    color: #0b4a3c; background: #f2dfae; border-radius: 9px; padding: 4px 10px;
+}
+.az-now[hidden] { display: none !important; }
+
+.azkar-search.az-hero .hub-search-wrap { margin-top: 12px; }
+.azkar-search .az-filter, select.az-filter,
+select.az-filter + .mfui-btn { display: none !important; }
+
+/* ===== شرائح التصنيف ===== */
+.az-cats { margin: 10px 12px 4px; }
+.az-cat { padding: 10px 4px; border-radius: 14px; }
+.az-cat .mf-icon { width: 20px; height: 20px; }
+
+/* ===== ترويسة القسم ===== */
+.az-sec-h { display: flex; align-items: center; gap: 10px; margin: 20px 2px 12px; }
+.az-sec-ic {
+    flex: 0 0 auto; width: 38px; height: 38px; border-radius: 12px;
+    display: grid; place-items: center;
+    background: rgba(28, 154, 120, .13); color: var(--emerald-700);
+}
+.az-sec-h h2 { margin: 0; font-size: 1rem; color: var(--ink) !important; }
+.az-sec-h p { margin: 2px 0 0; font-size: .73rem; line-height: 1.6; color: var(--ink-soft); }
+.az-sec-n {
+    margin-inline-start: auto; flex: 0 0 auto;
+    font-size: .7rem; font-weight: 800; color: var(--ink-soft);
+    border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px;
+    background: var(--card);
+}
+
+/* ===== إلغاء البطاقات القديمة المتداخلة ===== */
+.azkar-after-prayer ul.azkar-list,
+.sleep-azkar ul.azkar-list {
+    background: transparent !important; border: 0 !important;
+    box-shadow: none !important; padding: 0 !important; margin: 0 !important;
+    list-style: none;
+}
+.morning-azkar .azkar-group,
+.evening-azkar .azkar-group {
+    background: transparent !important; border: 0 !important;
+    box-shadow: none !important; padding: 0 !important; margin: 0 0 6px !important;
+}
+.azkar-group h3 {
+    font-size: .84rem; font-weight: 800; color: var(--gold) !important;
+    margin: 14px 4px 8px; display: flex; align-items: center; gap: 7px;
+}
+.azkar-group h3::before {
+    content: ""; width: 14px; height: 2px; border-radius: 2px;
+    background: currentColor; opacity: .7;
+}
+
+/* ===== بطاقة الذكر ===== */
+.azk-card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 13px 15px 10px;
+    margin: 0 0 11px;
+    box-shadow: var(--shadow);
+    list-style: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+.azk-card::before { display: none !important; content: none !important; }
+.azk-card.done { border-color: rgba(201, 162, 74, .6); }
+
+.azk-top { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+.azk-top:empty { display: none; }
+.azk-badge {
+    font-size: .72rem; font-weight: 800; line-height: 1;
+    color: var(--emerald-800);
+    background: rgba(28, 154, 120, .14);
+    border-radius: 9px; padding: 6px 10px;
+}
+.azk-card.done .azk-badge { background: rgba(201, 162, 74, .2); color: #8a6a1f; }
+
+.azk-body { font-size: 1rem; line-height: 1.95; color: var(--ink); }
+.azk-body strong { color: var(--emerald-800); }
+.azk-body em { font-style: normal; font-weight: 700; color: var(--gold); }
+.azk-body br + span, .azk-body .quran-inline { display: inline; }
+
+.azk-foot {
+    display: flex; align-items: center; gap: 8px;
+    margin-top: 9px; padding-top: 9px;
+    border-top: 1px dashed var(--line);
+}
+.azk-btn {
+    font-family: inherit; font-size: .74rem; font-weight: 800;
+    border-radius: 10px; padding: 7px 12px; cursor: pointer;
+    border: 1px solid var(--line); background: transparent; color: var(--ink-soft);
+}
+.azk-btn:active { transform: scale(.97); }
+.azk-btn.ok { color: var(--emerald-700); border-color: rgba(28, 154, 120, .4); background: rgba(28, 154, 120, .1); }
+.azk-tap { margin-inline-start: auto; display: inline-flex; align-items: baseline; gap: 2px; min-width: 64px; justify-content: center; }
+.azk-tap .azk-n { font-size: .86rem; font-weight: 800; color: var(--ink); }
+.azk-tap .azk-of { font-size: .72rem; color: var(--ink-soft); }
+.azk-tap.ok { color: var(--emerald-700); border-color: rgba(28, 154, 120, .45); background: rgba(28, 154, 120, .12); }
+.azk-tap.ok .azk-n, .azk-tap.ok .azk-of { color: var(--emerald-700); }
+
+/* ===== الوضع الليلي ===== */
+body.dark .azk-badge { color: var(--mint); background: rgba(127, 224, 189, .14); }
+body.dark .azk-card.done .azk-badge { background: rgba(231, 207, 143, .16); color: var(--gold-soft); }
+body.dark .azk-body strong { color: var(--ink); }
+body.dark .azk-body em { color: var(--gold-soft); }
+body.dark .az-sec-ic { background: rgba(127, 224, 189, .12); color: var(--mint); }
+body.dark .azk-btn.ok, body.dark .azk-tap.ok {
+    color: var(--mint); border-color: rgba(127, 224, 189, .4); background: rgba(127, 224, 189, .12);
+}
+body.dark .azk-tap.ok .azk-n, body.dark .azk-tap.ok .azk-of { color: var(--mint); }
+body.dark .az-now { background: linear-gradient(180deg, rgba(231, 207, 143, .12), rgba(231, 207, 143, .04)); }
+body.dark .az-now .az-now-go { background: rgba(231, 207, 143, .18); color: var(--gold-soft); }
+
+/* ===== الوضع المبسّط: بلا زخرفة ===== */
+body.simple-mode .az-hero-ic { background: transparent; }
+body.simple-mode .azk-foot { border-top-style: solid; }
+body.simple-mode .azk-card { box-shadow: none; }

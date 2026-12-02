@@ -56,9 +56,29 @@ function mirfaqIcon(name, size) {
         body + "</svg>";
 }
 
+/* الأداء: تحليل كل أيقونة مرة واحدة ثم استنساخ العقدة، بدل إعادة تحليل SVG لكل عنصر */
+const __mfIconCache = {};
+function mfIconNode(name, size) {
+    const k = name + "|" + size;
+    let tpl = __mfIconCache[k];
+    if (!tpl) {
+        const d = document.createElement("div");
+        d.innerHTML = mirfaqIcon(name, size);
+        tpl = __mfIconCache[k] = d.firstElementChild;
+    }
+    return tpl ? tpl.cloneNode(true) : null;
+}
+
 function mfIcons(root) {
-    (root || document).querySelectorAll("[data-icon]").forEach((el) => {
-        el.innerHTML = mirfaqIcon(el.dataset.icon, el.dataset.iconSize ? Number(el.dataset.iconSize) : 20);
-    });
+    const list = (root || document).querySelectorAll("[data-icon]");
+    for (let i = 0; i < list.length; i++) {
+        const el = list[i];
+        if (el.dataset.iconDone === "1") continue;
+        const node = mfIconNode(el.dataset.icon, el.dataset.iconSize ? Number(el.dataset.iconSize) : 20);
+        if (!node) continue;
+        el.textContent = "";
+        el.appendChild(node);
+        el.dataset.iconDone = "1";
+    }
 }
 document.addEventListener("DOMContentLoaded", () => mfIcons());

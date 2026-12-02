@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>مِرفاق - صيام النافلة</title>
+    <meta name="description" content="أيام الصيام المستحب: الاثنين والخميس، والأيام البيض، وعشر ذي الحجة، وعرفة وعاشوراء، وست شوال، وأحاديثها بمصادرها.">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/v2.css">
+    <link rel="stylesheet" href="css/home2.css">
+    <style>
+        .nf-hero{
+            position:relative;overflow:hidden;border-radius:var(--r);padding:22px 20px 18px;margin:0 0 14px;
+            background:linear-gradient(160deg,#0f6b57 0%,#0b4a40 55%,#072f2a 100%);
+            box-shadow:0 18px 42px rgba(7,47,42,.35);color:#fff;
+        }
+        .nf-hero::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,rgba(233,196,106,0),rgba(233,196,106,.9),rgba(233,196,106,0))}
+        .nf-kicker{font-size:.7rem;font-weight:800;letter-spacing:.16em;color:rgba(233,196,106,.9);margin:0 0 8px}
+        .nf-next-w{font-size:.9rem;color:rgba(255,255,255,.75);margin:0 0 2px}
+        .nf-hero .nf-next-d{color:#fff;font-size:1.5rem;font-weight:800;margin:0 0 2px;line-height:1.4}
+        .nf-hero .nf-next-w{color:rgba(255,255,255,.78)}
+        .nf-hero .nf-next-h{color:rgba(255,255,255,.72)}
+        .nf-next-h{font-size:.82rem;color:rgba(255,255,255,.7);margin:0 0 12px}
+        .nf-chip{display:inline-block;background:rgba(233,196,106,.16);border:1px solid rgba(233,196,106,.35);color:#f2d891;font-size:.82rem;font-weight:800;padding:6px 12px;border-radius:11px;margin:0 0 12px}
+        .nf-had{background:rgba(255,255,255,.08);border:1px solid rgba(233,196,106,.22);border-radius:15px;padding:11px 13px;margin:0}
+        .nf-had p{margin:0;font-size:.9rem;font-weight:700;color:#f4dc9c;line-height:1.95}
+        .nf-had small{display:block;margin-top:4px;font-size:.72rem;color:rgba(255,255,255,.6)}
+        .nf-note{font-size:.74rem;color:rgba(255,255,255,.55);margin:10px 0 0;line-height:1.7}
+        .nf-list{margin:0;padding:0;list-style:none}
+        .nf-item{border-bottom:1px solid var(--line,rgba(0,0,0,.08))}
+        .nf-item:last-child{border-bottom:0}
+        .nf-item summary{display:flex;align-items:center;gap:10px;padding:11px 2px;cursor:pointer;list-style:none}
+        .nf-item summary::-webkit-details-marker{display:none}
+        .nf-dot{width:10px;height:10px;border-radius:50%;background:var(--gold,#c9a24a);flex:0 0 auto;opacity:.85}
+        .nf-when{font-weight:800;font-size:.95rem}
+        .nf-when small{display:block;font-weight:600;font-size:.76rem;color:var(--ink-soft,#4a6660);margin-top:2px}
+        .nf-type{margin-inline-start:auto;font-size:.82rem;font-weight:800;color:#0f6b57;background:rgba(15,107,87,.09);border-radius:10px;padding:5px 10px;text-align:center}
+        body.dark .nf-type{color:#7fe0bd;background:rgba(127,224,189,.12)}
+        .nf-item[open] summary{background:rgba(201,162,74,.07)}
+        .nf-body{padding:2px 2px 12px}
+        .nf-body p{margin:0 0 4px;font-size:.92rem;line-height:2;font-weight:600}
+        .nf-body small{color:var(--ink-soft,#4a6660);font-size:.74rem}
+        .nf-chips{display:flex;flex-wrap:wrap;gap:8px}
+        .nf-mchip{border:1px solid var(--line,rgba(0,0,0,.1));border-radius:13px;padding:8px 11px;text-align:center;min-width:76px;background:rgba(201,162,74,.06)}
+        .nf-mchip b{display:block;font-size:1rem}
+        .nf-mchip span{font-size:.68rem;color:var(--ink-soft,#4a6660);line-height:1.5;display:block;margin-top:2px}
+        .nf-mchip.today{border-color:var(--gold,#c9a24a);background:rgba(201,162,74,.18)}
+        .nf-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 12px}
+        .nf-stat{background:rgba(15,107,87,.06);border-radius:14px;padding:10px 6px;text-align:center}
+        .nf-stat b{display:block;font-size:1.25rem;color:#0f6b57}
+        body.dark .nf-stat{background:rgba(127,224,189,.08)}
+        body.dark .nf-stat b{color:#7fe0bd}
+        .nf-stat span{font-size:.7rem;color:var(--ink-soft,#4a6660);line-height:1.5}
+        .nf-days{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+        .nf-day{width:26px;height:26px;border-radius:8px;border:1px solid var(--line,rgba(0,0,0,.1));display:flex;align-items:center;justify-content:center;font-size:.62rem;color:var(--ink-soft,#4a6660)}
+        .nf-day.done{background:#0f6b57;color:#fff;border-color:#0f6b57}
+        .nf-day.fast{border-color:var(--gold,#c9a24a)}
+        .nf-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line,rgba(0,0,0,.08))}
+        .nf-row:last-child{border-bottom:0}
+        .nf-switch{position:relative;width:48px;height:27px;border-radius:20px;background:rgba(128,128,128,.35);border:0;cursor:pointer;flex:0 0 auto;transition:background .18s}
+        .nf-switch::after{content:'';position:absolute;top:3px;right:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:transform .18s}
+        .nf-switch.on{background:#0f6b57}
+        .nf-switch.on::after{transform:translateX(-21px)}
+        .nf-ref p{margin:0 0 2px;font-size:.9rem;line-height:1.95;font-weight:600}
+        .nf-ref small{color:var(--ink-soft,#4a6660);font-size:.72rem}
+        .nf-ref .nf-ref-item{padding:10px 0;border-bottom:1px solid var(--line,rgba(0,0,0,.08))}
+        .nf-ref .nf-ref-item:last-child{border-bottom:0}
+        .nf-ref h4{margin:0 0 3px;font-size:.86rem;color:#0f6b57}
+        body.dark .nf-ref h4{color:#7fe0bd}
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-right">
+        <img src="Mirfaq.png" alt="شعار مِرفاق" class="logo">
+        <span class="site-name">مِرفاق</span>
+    </div>
+    <div class="nav-left">
+        <a href="index.html">الرئيسية</a>
+        <a href="azkar.html">الأذكار</a>
+        <a href="tasbih.html">السبحة</a>
+        <a href="missed-prayers.html">الصلوات الفائتة</a>
+        <a href="settings.html">الإعدادات</a>
+    </div>
+</nav>
+
+<main class="page-main">
+
+    <section class="nf-hero" id="nf-hero">
+        <p class="nf-kicker">صيام النافلة</p>
+        <p class="nf-next-w" id="nf-hero-w">أقرب يوم صيام مستحب</p>
+        <p class="nf-next-d" id="nf-hero-d">—</p>
+        <p class="nf-next-h" id="nf-hero-h"></p>
+        <span class="nf-chip" id="nf-hero-chip">—</span>
+        <div class="nf-had">
+            <p id="nf-hero-had">—</p>
+            <small id="nf-hero-src"></small>
+        </div>
+        <p class="nf-note">صيام النافلة تطوّع لا فرض؛ من صام فله الأجر، ومن لم يصم فلا إثم عليه. والأحاديث المذكورة في هذه الصفحة بنصوصها ومصادرها.</p>
+    </section>
+
+    <div class="card">
+        <h2><i data-icon="calendar"></i> الأيام القادمة</h2>
+        <p class="cal-note">اضغط أي يوم لعرض حديثه. التواريخ بالتقويم الهجري (أم القرى) مع ضبط الفرق من الإعدادات.</p>
+        <ul class="nf-list" id="nf-list"></ul>
+    </div>
+
+    <div class="card">
+        <h2><i data-icon="moon"></i> <span id="nf-month-title">هذا الشهر</span></h2>
+        <p class="cal-note">أيام الصيام المستحب في الشهر الهجري الجاري.</p>
+        <div class="nf-chips" id="nf-month"></div>
+    </div>
+
+    <div class="card">
+        <h2><i data-icon="check"></i> سجلّ صيام النافلة</h2>
+        <p class="cal-note">سجلّك على جهازك فقط، ولا يُرسل إلى أي مكان.</p>
+        <div class="nf-stats">
+            <div class="nf-stat"><b id="nf-st-month">0</b><span>هذا الشهر</span></div>
+            <div class="nf-stat"><b id="nf-st-total">0</b><span>الإجمالي</span></div>
+            <div class="nf-stat"><b id="nf-st-year">0</b><span>هذه السنة</span></div>
+        </div>
+        <button class="btn" id="nf-today-btn">سجّل صيام اليوم</button>
+        <p class="cal-note" id="nf-today-note" style="margin-top:8px"></p>
+        <p style="font-weight:800;margin:14px 0 6px;font-size:.88rem">آخر ١٤ يوماً</p>
+        <div class="nf-days" id="nf-days"></div>
+    </div>
+
+    <div class="card nf-ref">
+        <h2><i data-icon="book"></i> أحاديث الصيام المستحب</h2>
+        <p class="cal-note">نصوص مختصرة من أصلها، بمصدرها ودرجتها، لكل نوع من أنواع الصيام المستحب.</p>
+        <div id="nf-refs"></div>
+    </div>
+
+    <p class="cal-note" style="text-align:center;margin:6px 0 18px">المواعيد تقديرية بحسب تقويم أم القرى، وبداية الشهور تعتمد إعلان دار الإفتاء في بلدك.</p>
+</main>
+
+<script src="js/icons.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/adhan.umd.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/hijri.js"></script>
+<script src="js/nafl.js"></script>
+<script src="js/nafl-page.js"></script>
+</body>
+</html>

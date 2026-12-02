@@ -51,11 +51,13 @@ document.addEventListener("DOMContentLoaded", () => {
     "<p class='cal-note'>إشعارات عادية بأذكار قصيرة، بدون إذن «العرض فوق التطبيقات».</p>" +
     "<h3>نسخ احتياطي</h3><button class='btn' id='x-bk' type='button'>نسخ بياناتي</button> <button class='btn' id='x-rs' type='button'>استعادة من نسخة</button>" +
     "<p class='cal-note'>النسخة نص تحفظه لديك (كرسالة إلى نفسك مثلاً). تبقى جميع البيانات على جهازك، ولا يُرسَل شيء إلى أي خادم.</p>" +
-    "<p class='cal-note'>رقم الإصدار: 4.3.3</p>";
+    "<p class='cal-note'>رقم الإصدار: 4.3.4</p>";
   anchor.parentNode.insertBefore(card, anchor);
   const $ = (id) => document.getElementById(id);
   document.getElementById("save-settings").addEventListener("click", () => {
     const c = loadSettings();
+    // 4.3.4: لو لم تُرسم بطاقة التنبيهات الإضافية (خطأ عرض) لا نمسح x/ads المحفوظة
+    if (!$("x-ready") || !$("a-on")) { saveSettings(c); if (typeof pushNativeAlarms === "function") pushNativeAlarms(); return; }
     c.x = { sal: $("x-sal").checked, salDays: $("x-sal-days").value, salN: Number($("x-sal-n").value), salFrom: Number($("x-sal-from").value), salTo: Number($("x-sal-to").value),
       kahf: $("x-kahf").checked, kahfT: $("x-kahf-t").value, ready: Number($("x-ready").value), iqSoon: Number($("x-iq-soon").value), azOpen: $("x-az-open").checked,
       azM: $("x-az-m").checked, azMT: $("x-az-m-t").value, azE: $("x-az-e").checked, azET: $("x-az-e-t").value, azS: $("x-az-s").checked, azST: $("x-az-s-t").value,

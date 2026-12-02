@@ -47,7 +47,8 @@ function renderPrayerCards() {
 
 /* ---------- العد التنازلي ---------- */
 function updateCountdowns() {
-    const { times, next } = getCurrentAndNext();
+    const cur = getCurrentAndNext();
+    const times = cur.times, next = cur.next, current = cur.current;
     const now = new Date();
 
     document.querySelectorAll(".prayer-card").forEach((card) => {
@@ -55,13 +56,11 @@ function updateCountdowns() {
         const el = card.querySelector(".countdown");
         if (!el) return;
         if (next === key) {
-            const t = times[key];
-            let diff = t - now;
+            let diff = times[key] - now;
             if (diff < 0) diff = 0;
-            el.textContent = "متبقي " + formatDiff(diff);
+            mfSet(el, "متبقي " + formatDiff(diff));
         } else {
-            const t = times[key];
-            el.textContent = t <= now ? "دخل وقتها" : "";
+            mfSet(el, times[key] <= now ? "دخل وقتها" : "");
         }
     });
 
@@ -70,40 +69,40 @@ function updateCountdowns() {
         const el = document.querySelector('.prayer-card[data-prayer="fajr"] .countdown');
         if (el) {
             let diff = times.fajrTomorrow - now;
-            el.textContent = "متبقي " + formatDiff(diff);
+            if (diff < 0) diff = 0;
+            mfSet(el, "متبقي " + formatDiff(diff));
         }
     }
 
     // البانر العلوي + الوقت المتبقي لخروج وقت الصلاة الحالية
-    const { current } = getCurrentAndNext();
     const nextEl = document.getElementById("next-prayer-banner");
     const tNext = prayerTimeOf(next);
     const diffNext = tNext - now;
-    if (nextEl) {
-        nextEl.textContent = "الصلاة القادمة: " + prayerName(next) + " " + formatTime(tNext) +
-            " (بعد " + formatDiff(diffNext) + ")";
-    }
+    if (nextEl) mfSet(nextEl, "الصلاة القادمة: " + prayerName(next) + " " + formatTime(tNext) +
+        " (بعد " + formatDiff(diffNext) + ")");
 
     // بطاقة البطل
     const hn = document.getElementById("hero-name");
     if (hn) {
-        hn.textContent = prayerName(next);
-        document.getElementById("hero-time").textContent = formatTime(tNext);
-        document.getElementById("hero-count").textContent = formatDiff(diffNext);
+        mfSet(hn, prayerName(next));
+        mfSet(document.getElementById("hero-time"), formatTime(tNext));
+        mfSet(document.getElementById("hero-count"), formatDiff(diffNext));
         const ring = document.getElementById("ring-fg");
         if (ring) {
             const prev = current ? prayerTimeOf(current) : null;
             const span = prev ? (tNext - prev) : 6 * 3600000;
             const frac = Math.min(1, Math.max(0, 1 - diffNext / span));
-            ring.style.strokeDashoffset = String(326.7 * (1 - frac));
+            const v = String(326.7 * (1 - frac));
+            if (ring.style.strokeDashoffset !== v) ring.style.strokeDashoffset = v;
         }
     }
     updateTodayProgress();
 
     const leftEl = document.getElementById("time-left-banner");
     if (leftEl && current) {
-        leftEl.textContent = "المتبقي لخروج وقت " + prayerName(current) + ": " + formatDiff(diffNext);
-        leftEl.style.color = diffNext < 30 * 60000 ? "#e74c3c" : (diffNext < 60 * 60000 ? "#e67e22" : "");
+        mfSet(leftEl, "المتبقي لخروج وقت " + prayerName(current) + ": " + formatDiff(diffNext));
+        const col = diffNext < 30 * 60000 ? "#e74c3c" : (diffNext < 60 * 60000 ? "#e67e22" : "");
+        if (leftEl.style.color !== col) leftEl.style.color = col;
         const curCard = document.querySelector('.prayer-card[data-prayer="' + current + '"]');
         if (curCard && current !== "sunrise") {
             curCard.classList.toggle("leaving", diffNext < 60 * 60000 && diffNext >= 30 * 60000);
@@ -145,13 +144,22 @@ function setupPrayerButtons() {
             if (b === btn) { b.innerHTML = mirfaqIcon("check", 18) + " " + status; b.classList.add("done-state"); }
         });
 
+        // نافذة التسجيل: محتوى مختلف حسب «صليت» أو «قضيت» + إغلاق تلقائي
         const modal = document.getElementById("star-modal");
-        if (modal) modal.style.display = "flex";
+        if (modal) {
+            const NM = { fajr: "الفجر", dhuhr: "الظهر", asr: "العصر", maghrib: "المغرب", isha: "العشاء" };
+            const t = document.getElementById("sm-title"), sb = document.getElementById("sm-sub");
+            if (t) t.textContent = (status === "قضيت" ? "تم تسجيل قضاء صلاة " : "تم تسجيل صلاة ") + (NM[key] || "");
+            if (sb) sb.textContent = status === "قضيت" ? "جزاك الله خيراً على حرصك على القضاء" : "جزاك الله خيراً على محافظتك على صلاتك";
+            modal.style.display = "flex";
+            clearTimeout(window.__smT);
+            window.__smT = setTimeout(() => { modal.style.display = "none"; }, 4500);
+        }
     });
 
-    document.getElementById("close-star-modal")?.addEventListener("click", () => {
-        document.getElementById("star-modal").style.display = "none";
-    });
+    const closeStar = () => { const m = document.getElementById("star-modal"); if (m) { clearTimeout(window.__smT); m.style.display = "none"; } };
+    document.getElementById("close-star-modal")?.addEventListener("click", closeStar);
+    document.getElementById("star-modal")?.addEventListener("click", (e) => { if (e.target.id === "star-modal") closeStar(); });
 }
 
 function restoreTodayButtons() {
@@ -340,7 +348,10 @@ function updateTodayProgress() {
     let done = 0;
     const day = (loadLog() || {})[todayKey()] || {};
     ["fajr", "dhuhr", "asr", "maghrib", "isha"].forEach((k) => { if (day[k]) done++; });
-    txt.textContent = arDigits(done) + " / " + arDigits(5);
+    mfSet(txt, arDigits(done) + " / " + arDigits(5));
     const f = document.getElementById("progress-fill");
-    if (f) f.style.width = (done / 5 * 100) + "%";
+    if (f) {
+        const w = (done / 5 * 100) + "%";
+        if (f.style.width !== w) f.style.width = w;
+    }
 }

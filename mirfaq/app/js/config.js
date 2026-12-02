@@ -1,3 +1,6 @@
+/* مفاتيح تشغيل محلية مؤقتة — تُرفع في تحديث رمضان */
+window.MIRFAQ_FLAGS = Object.assign({ imsakiya: false }, window.MIRFAQ_FLAGS || {});
+
 var MF_POP_ICON = '<div class="mf-pop-ico"><svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><path d="M40 8a24 24 0 1 0 16 41A19 19 0 0 1 40 8z" fill="#e9c46a"/><path d="M47 14l2.2 5.1 5.5.5-4.2 3.6 1.3 5.4-4.8-2.9-4.8 2.9 1.3-5.4-4.2-3.6 5.5-.5z" fill="#fff4cf"/></svg></div>';
 /* لوحة التحكم عن بُعد: يقرأ config.json (من GitHub Pages) عند توفر الإنترنت،
    ويحفظ آخر نسخة سليمة، ويعمل بدونه بالقيم الافتراضية. لا ينفّذ أي كود قادم من الملف،

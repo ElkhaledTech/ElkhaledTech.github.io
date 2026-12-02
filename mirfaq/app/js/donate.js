@@ -25,7 +25,7 @@
     intro.textContent = pick(sup.intro) || "مِرفاق تطبيق مجاني بلا إعلانات مزعجة. تبرعك صدقة جارية تساعدنا على تطويره.";
     card.appendChild(intro);
     const np = document.createElement("p"); np.className = "dn-noprofit";
-    np.textContent = "مِرفاق مجاني بالكامل وبلا إعلانات، ولا يربح مطوّره منه أي مبلغ؛ كل تبرع يُنفق على تطوير التطبيق وتشغيله فقط.";
+    np.textContent = "مِرفاق مجاني بالكامل وبلا إعلانات، ولا تربح شركة الخالد تك منه أي مبلغ؛ كل تبرع يُنفق على تطوير التطبيق وتشغيله فقط.";
     card.appendChild(np);
 
     // أين يذهب تبرعك
@@ -102,26 +102,36 @@
       box.appendChild(c); return;
     }
     const M = d.methods || {};
-    const intro = pick(d.intro);
-    const camps = Array.isArray(d.campaigns) ? d.campaigns.filter((c) => c && c.name) : [];
+    const intro = formalText(pick(d.intro), FORMAL_INTRO);
+    const camps = (Array.isArray(d.campaigns) ? d.campaigns.filter((c) => c && c.name) : []).map(formalCamp);
     const nums = METHODS.map(([k, label]) => ({ label, num: clean((M[k] || {}).number), on: (M[k] || {}).on !== false })).filter((x) => x.on && x.num);
     if (!camps.length && !nums.length) return;
     const head = document.createElement("div"); head.className = "card dn-camp-head";
-    const h = document.createElement("h2"); h.textContent = "حملات الخالد تك"; head.appendChild(h);
+    const h = document.createElement("h2"); h.innerHTML = '<i data-icon="gift" data-icon-size="20"></i> حملات الخالد تك'; head.appendChild(h);
     if (intro) { const p = document.createElement("p"); p.className = "dn-camp-intro"; p.textContent = intro; head.appendChild(p); }
     box.appendChild(head);
     camps.forEach((c) => {
       const card = document.createElement("div"); card.className = "card dn-camp";
       const t = document.createElement("div"); t.className = "dn-camp-t";
+      const icn = document.createElement("i"); icn.className = "dn-camp-ic"; icn.setAttribute("data-icon", "gift"); icn.setAttribute("data-icon-size", "20"); t.appendChild(icn);
       const n = document.createElement("strong"); n.textContent = c.name; t.appendChild(n);
-      if (c.code) { const cd = document.createElement("span"); cd.className = "dn-code"; cd.textContent = "الكود: " + c.code; t.appendChild(cd); }
+      if (c.code) { const cd = document.createElement("button"); cd.type = "button"; cd.className = "dn-code"; cd.textContent = "الكود: " + c.code; cd.onclick = () => copyTxt(c.code, cd); t.appendChild(cd); }
       card.appendChild(t);
       if (c.desc) { const dsc = document.createElement("p"); dsc.textContent = c.desc; card.appendChild(dsc); }
       box.appendChild(card);
     });
+    if (window.mfIcons) mfIcons(box);
     if (nums.length) {
       const how = document.createElement("div"); how.className = "card dn-how";
-      const hh = document.createElement("h3"); hh.textContent = "إزاي تتبرع للحملة"; how.appendChild(hh);
+      const hh = document.createElement("h3"); hh.innerHTML = '<i data-icon="hands" data-icon-size="18"></i> كيف تتبرع للحملة'; how.appendChild(hh);
+      const stp = document.createElement("div"); stp.className = "dn-steps";
+      [["١", "انسخ رقم التحويل"], ["٢", "حوّل المبلغ من محفظتك"], ["٣", "اكتب رمز الحملة في الملاحظات"]].forEach(([k, tx]) => {
+        const d = document.createElement("div"); d.className = "dn-step-i";
+        const b = document.createElement("b"); b.textContent = k;
+        const sp = document.createElement("span"); sp.textContent = tx;
+        d.appendChild(b); d.appendChild(sp); stp.appendChild(d);
+      });
+      how.appendChild(stp);
       const st = document.createElement("p"); st.textContent = "حوّل المبلغ إلى أحد الأرقام التالية، واكتب رمز الحملة في ملاحظات التحويل ليصل إلى الحملة الصحيحة."; how.appendChild(st);
       nums.forEach((x) => {
         const lab = document.createElement("small"); lab.textContent = x.label; lab.className = "dn-lab"; how.appendChild(lab);
@@ -421,12 +431,27 @@
  }
 ];
   const GROUPS = { hosp: "مستشفيات ورعاية صحية", food: "إطعام وكساء", org: "جمعيات ومؤسسات" };
+  /* الفصحى: تُستبدل نصوص لوحة التحكم العامية بصيغة فصيحة، دون تغيير الأرقام أو الأكواد أو الروابط */
+  const EGY = /(^|\s)(دي|ده|دول|دلوقتي|مش|عشان|ازاي|إزاي|كده|خلاص|حاجة|كمان|برضو|لسه|اللي|بت|هت|بتاع|اكفال|أكفال|هدوم|الشتا|تدفّي|تدفي|بتساعد|بتجمع|بيها|من غير|ينفع)(\s|$)/;
+  const FORMAL_INTRO = "تجمع الخالد تك تبرعات هذه الحملات، وتشتري بها المساعدات وتوصّلها إلى مستحقيها بنفسها، دون أن تقتطع أي مبلغ لنفسها.";
+  const FORMAL_CAMPS = {
+    c1: { name: "إفطار صائم", desc: "ساهم في وجبة إفطار كاملة لصائم." },
+    c2: { name: "الملابس", desc: "ملابس تستر محتاجاً." },
+    c3: { name: "الغطاء والدفء", desc: "غطاء وبطاطين تدفئ كل محتاج في برد الشتاء." },
+    c4: { name: "كفالة الأيتام", desc: "حملة كفالة الأيتام تساهم في رعاية الأيتام." }
+  };
+  const formalText = (t, alt) => (typeof t === "string" && EGY.test(t) && alt) ? alt : t;
+  const formalCamp = (c) => {
+    const f = FORMAL_CAMPS[c.id] || (c.code === "غطا" ? FORMAL_CAMPS.c3 : c.code === "يتيم" ? FORMAL_CAMPS.c4 : null);
+    if (!f) return c;
+    return Object.assign({}, c, { name: f.name, desc: f.desc });
+  };
   function copyTxt(v, btn) { (async () => { let ok = false; try { await navigator.clipboard.writeText(v); ok = true; } catch (e) {} if (ok) { const o = btn.textContent; btn.textContent = "تم"; setTimeout(() => { btn.textContent = o; }, 1500); } else { try { await mfUI.prompt("انسخ:", v); } catch (e) {} } })(); }
   function drawCharities() {
     const box = document.getElementById("dn-charities"); if (!box) return;
     box.innerHTML = "";
     const head = document.createElement("div"); head.className = "card dn-dir-head";
-    const h = document.createElement("h2"); h.textContent = "جهات خيرية ومستشفيات"; head.appendChild(h);
+    const h = document.createElement("h2"); h.innerHTML = '<i data-icon="hands" data-icon-size="20"></i> جهات خيرية ومستشفيات'; head.appendChild(h);
     const k = document.createElement("div"); k.className = "dn-channel";
     k.innerHTML = "<strong></strong><span></span>";
     k.querySelector("strong").textContent = "الخالد تك مجرد قناة تعريف بهذه الجهات";
@@ -435,12 +460,17 @@
     const p = document.createElement("p"); p.textContent = "الأرقام والروابط أدناه منقولة من المواقع الرسمية للجهات وقد تتغير، فتأكد منها من موقع الجهة نفسه قبل أي تحويل. الجهة التي لا يظهر لها رقم لم أجد لها قناة مؤكدة من مصدرها الرسمي.";
     head.appendChild(p); box.appendChild(head);
     Object.keys(GROUPS).forEach((g) => {
-      const gh = document.createElement("h3"); gh.className = "dn-gh"; gh.textContent = GROUPS[g]; box.appendChild(gh);
+      const gh = document.createElement("div"); gh.className = "dn-ghead";
+      gh.innerHTML = '<i data-icon="' + (g === "hosp" ? "hands" : g === "food" ? "gift" : "rosette") + '" data-icon-size="18"></i><b></b><span class="dn-gn"></span>';
+      gh.querySelector("b").textContent = GROUPS[g];
+      gh.querySelector(".dn-gn").textContent = CHARITIES.filter((c) => c.g === g).length + " جهة";
+      box.appendChild(gh);
       CHARITIES.filter((c) => c.g === g).forEach((c) => {
         const card = document.createElement("div"); card.className = "card dn-ch";
         const top = document.createElement("div"); top.className = "dn-ch-top";
         const lg = document.createElement("div"); lg.className = "dn-logo";
-        if (c.logo) { const im = document.createElement("img"); im.src = c.logo; im.alt = ""; im.loading = "lazy"; im.onerror = () => { lg.textContent = c.n.charAt(c.n.indexOf(" ") + 1) || c.n.charAt(0); im.remove(); }; lg.appendChild(im); } else { lg.classList.add("mono"); lg.textContent = c.n.replace(/^(مستشفى|مستشفيات|جمعية|مؤسسة|مبادرة|بنك|صندوق|الهلال|بيت)\s+/, "").charAt(0); }
+        const monoIc = (c.g === "hosp") ? "hands" : (c.g === "food" ? "gift" : "rosette");
+        if (c.logo) { const im = document.createElement("img"); im.src = c.logo; im.alt = ""; im.loading = "lazy"; im.onerror = () => { lg.classList.add("mono"); lg.innerHTML = '<i data-icon="' + monoIc + '" data-icon-size="22"></i>'; im.remove(); }; lg.appendChild(im); } else { lg.classList.add("mono"); lg.innerHTML = '<i data-icon="' + monoIc + '" data-icon-size="22"></i>'; }
         const nm = document.createElement("strong"); nm.textContent = c.n;
         top.appendChild(lg); top.appendChild(nm); card.appendChild(top);
         c.ch.forEach((x) => {
@@ -461,9 +491,11 @@
     const q = document.createElement("p"); q.className = "cal-note";
     q.textContent = "شعارات الجهات ملك لأصحابها، وتُعرض هنا للتعريف فقط. قال تعالى: «وَمَا تُنفِقُوا مِنْ خَيْرٍ فَإِنَّ اللَّهَ بِهِ عَلِيمٌ» (البقرة: 273).";
     note.appendChild(q); box.appendChild(note);
+    if (window.mfIcons) mfIcons(box);
   }
 
   document.addEventListener("DOMContentLoaded", () => { draw();
-  drawApp(); drawCharities(); });
+  drawApp(); drawCharities();
+  if (window.mfIcons) mfIcons(document.getElementById("donate-main")); });
   window.addEventListener("mfconfig", () => { draw(); drawApp(); });
 })();

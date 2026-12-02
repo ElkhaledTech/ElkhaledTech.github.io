@@ -1,3 +1,15 @@
+/* تذكير الصيام المستحب ليوم الغد: "غداً <النوع>\n<الحديث> — <المصدر>" أو "".
+   المنطق والأحاديث كلها في js/nafl.js حتى لا يختلف النص بين التذكير وصفحة صيام النافلة.
+   «الغد» هنا يوم التقويم التالي ليوم الصلاة، لا ما بعد المغرب. */
+function fastTomorrowLabel(date) {
+    try {
+        if (!window.MF_NAFL) return "";
+        const t = new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1);
+        const i = window.MF_NAFL.info(t);
+        return i ? ("غداً " + i.label + "\n" + i.hadith + " — " + i.src) : "";
+    } catch (e) { return ""; }
+}
+
 /* =========================================
    جسر تطبيق الأندرويد - أذان في الخلفية
    يعمل فقط داخل تطبيق مِرفاق APK
@@ -34,6 +46,8 @@ function adhanScreenPage(key, time, date) {
     const c = (typeof prayerConf === "function") ? prayerConf(key) : {};
     return "adhan-screen.html?style=" + st + (key === "dhuhr" && date && date.getDay() === 5 ? "&fri=1" : "") + "&k=" + key + (hh ? "&t=" + hh : "") + "&iq=" + (c.iqama > 0 ? c.iqama : (s.iqamaDefault || 0));
 }
+var __mfDTF = null;
+function mfFmtDT(t) { try { __mfDTF = __mfDTF || new Intl.DateTimeFormat("ar-EG", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hour12: true }); return __mfDTF.format(new Date(t)); } catch (e) { return ""; } }
 var __mfPushT = null, __mfLastPush = "";
 /* جدولة غير متزامنة ومجمَّعة: عدة استدعاءات متتالية = جدولة واحدة، ولا تُرسَل نفس البيانات مرتين */
 function pushNativeAlarms(force, done) {
@@ -62,12 +76,14 @@ function pushNativeAlarmsNow() {
         const pt = computePrayerTimes(date);
         const nx = computePrayerTimes(new Date(date.getTime() + 86400000));
         const ramadan = hijriMonthOf(pt.fajr || date) === 9 || hijriMonthOf(pt.maghrib || date) === 9;
-        if (s.adhanOnPrayer) {
+        /* 4.3.4: مفتاح «الأذان عند دخول الوقت» يخص صوت الأذان وحده؛ التنبيهات (استعد للصلاة، الإقامة، التذكير، الأذكار)
+           تُجدَّل دائماً حتى لا يختفي منبه ما قبل الصلاة عند إيقاف صوت الأذان */
+        {
             Object.keys(names).forEach((key) => {
                 const t = pt[key];
                 const c = prayerConf(key);
                 if (!t || !c.on) return;
-                if (fut(t)) {
+                if (s.adhanOnPrayer && fut(t)) {
                     alarms.push(Object.assign({ name: names[key], key: key, time: t.getTime(), reminder: false, mode: c.mode, sound: c.sound, vol: ((s.x || {}).vol || {})[key] || 100, screen: adhanScreenPage(key, t, t) }, (c.mode === "voice" && s.voice) ? { clip: "v_" + s.voice + "_now_" + key } : {}));
                 }
                 const cu = (s.cue || {})[key];
@@ -79,7 +95,7 @@ function pushNativeAlarmsNow() {
                 if (c.iqama > 0 && c.mode !== "silent") extra("الإقامة", "اقتربت إقامة صلاة " + names[key], new Date(t.getTime() + c.iqama * 60000), "", Object.assign({ tone: true }, (s.voice && (s.voiceX || {}).iqama) ? { clip: "v_" + s.voice + "_iqama" } : {}));
                 if (c.nag > 0) {
                     const dk = t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
-                    if (!((nlog[dk] || {})[key])) extra("هل صليت " + names[key] + "؟", "تذكير بالصلاة", new Date(t.getTime() + c.nag * 60000), "", { nag: true, key: key, day: dk, pname: names[key] });
+                    if (!((nlog[dk] || {})[key])) extra("هل صليت " + names[key] + "؟", "تذكير بالصلاة", new Date(t.getTime() + c.nag * 60000), "", { nag: true, key: key, day: dk, pname: names[key], fast: fastTomorrowLabel(t) });
                 }
                 if (s.postAzkarMin > 0) extra("أذكار بعد الصلاة", "حان وقت أذكار ما بعد صلاة " + names[key], new Date(t.getTime() + s.postAzkarMin * 60000), "azkar.html");
             });
@@ -157,6 +173,7 @@ function pushNativeAlarmsNow() {
         enabled: true,
         silence: s.silenceAfterMin || 0,
         ongoing: !!(s.x || {}).ongoing,
+        nagMin: s.nagMin || 0,
         flip: !!s.flipSilence,
         alarms: alarms,
     });
@@ -183,7 +200,31 @@ function renderAdhanDiag() {
     try { d = JSON.parse(window.MirfaqAndroid.adhanDiag() || "{}"); } catch (e) { return; }
     const el = document.getElementById("perm-sched");
     if (!el) return;
-    const hm = (t) => t ? new Date(t).toLocaleString("ar-EG", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hour12: true }) : "—";
+    // الحالة المبسّطة للمستخدم العادي: يعمل / يحتاج إصلاحاً + سبب واحد واضح
+    try {
+        const stEl = document.getElementById("diag-status"), hintEl = document.getElementById("diag-hint");
+        const ps = nativePermissionStatus() || {};
+        const need = [];
+        if (ps.notifications === false) need.push("الإشعارات موقوفة من إعدادات الهاتف");
+        if (ps.batteryOk === false) need.push("التطبيق مقيَّد في البطارية");
+        if (ps.exact === false) need.push("الهاتف لا يسمح بمنبهات دقيقة");
+        if (!(d.future > 0)) need.push("لا توجد منبهات مجدولة الآن");
+        if (stEl) {
+            if (need.length) {
+                stEl.textContent = "يحتاج إصلاحاً: " + need[0];
+                stEl.style.color = "#c0392b";
+            } else {
+                stEl.textContent = "يعمل ✓ — الأذان مجدول والتطبيق مغلق";
+                stEl.style.color = "#0b6b4f";
+            }
+        }
+        if (hintEl) {
+            hintEl.textContent = need.length
+                ? ("المطلوب: " + need.join("، ") + ". استخدم الأزرار بالأسفل للسماح بها، ثم عد إلى هنا.")
+                : "لا حاجة لأي إجراء. الأذونات مكتملة والمنبهات مجدولة. يمكنك تجربة الأذان بزر الاختبار بالأسفل.";
+        }
+    } catch (e) {}
+    const hm = (t) => t ? mfFmtDT(t) : "—";
     el.textContent = d.enabled === false
         ? "متوقفة"
         : (d.future > 0 ? (d.future + " منبه قادم، القادم " + (d.nextName || "") + " " + hm(d.nextAt)) : "لا توجد منبهات مجدولة");
@@ -192,14 +233,19 @@ function renderAdhanDiag() {
         const bits = [];
         bits.push("آخر جدولة: " + hm(d.lastSched));
         bits.push("آخر انطلاق: " + (d.lastFire ? hm(d.lastFire) + " — " + (d.lastResult || "") : "لم ينطلق بعد"));
+        bits.push(d.missed > 0 ? ("منبهات فاتت آخر 24 ساعة: " + d.missed + (d.missedNames ? " (" + d.missedNames + ")" : "")) : "لم يفت أي منبه في آخر 24 ساعة ✓");
         bits.push("نوع الجدولة: " + (d.schedExact ? "دقيقة ✓" : "تقريبية (النظام لا يسمح بالدقيقة)"));
         bits.push("صوت المنبه: " + (d.alarmVol != null ? d.alarmVol + "/" + d.alarmVolMax : "—") + (d.ringer === 0 ? " — الهاتف صامت" : ""));
+        try {
+            const st2 = loadSettings(), sx2 = st2.x || {};
+            bits.push("استعد للصلاة: " + (sx2.ready > 0 ? sx2.ready + " د" : "بدون") + " · تذكير قبل الأذان: " + (st2.preReminder > 0 ? st2.preReminder + " د" : "بدون") + " · صوت التنبيه: " + (st2.preSound || "soft") + " · شاشة الأذان: " + ((st2.ads || {}).on ? "كاملة" : "إشعار") + " · الأذان: " + (st2.adhanOnPrayer ? "مفعّل" : "متوقف"));
+        } catch (e) {}
         det.textContent = bits.join(" · ");
     }
     const ce = document.getElementById("perm-cfg");
     if (ce && window.mfCfgStatus) {
         const c = window.mfCfgStatus();
-        ce.textContent = c ? (c.r + " · " + new Date(c.t).toLocaleString("ar-EG", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hour12: true }) + " · نسخة الملف " + c.v + (c.x ? " · " + c.x : "") + " · " + c.w + (c.b ? " · الإعلان الآن: " + c.b : "")) : "لم يُحاول بعد";
+        ce.textContent = c ? (c.r + " · " + mfFmtDT(c.t) + " · نسخة الملف " + c.v + (c.x ? " · " + c.x : "") + " · " + c.w + (c.b ? " · الإعلان الآن: " + c.b : "")) : "لم يُحاول بعد";
     }
     const og = document.getElementById("perm-ongoing");
     if (og) og.textContent = !d.ongoingPref ? "متوقف من إعدادات التطبيق (فعّله من تبويب التذكيرات ثم احفظ)" : (d.notifOk === false ? "مفعّل لكن إشعارات التطبيق محظورة من إعدادات الهاتف ✗" : (d.ongoingShown ? "ظاهر الآن ✓" : (d.future > 0 ? "مفعّل ولم يظهر بعد: افتح التطبيق مرة واحدة" : "لا توجد صلاة قادمة مجدولة")));
@@ -207,11 +253,44 @@ function renderAdhanDiag() {
     if (je) { let a = []; try { a = JSON.parse(localStorage.getItem("mirfaq.jsErrors") || "[]"); } catch (e) {} je.textContent = a.length ? a.join(" | ") : "لا أخطاء ✓"; }
     const logEl = document.getElementById("diag-log");
     if (logEl) logEl.textContent = d.log || "—";
+    // نسخ الإعدادات السابقة (من النسخة الاحتياطية في التطبيق) لاستعادتها بضغطة
+    try {
+        if (logEl && logEl.parentNode && window.MirfaqAndroid.loadBackupHistory && !document.getElementById("diag-restore")) {
+            let hist = [];
+            try { hist = JSON.parse(window.MirfaqAndroid.loadBackupHistory() || "[]"); } catch (e) {}
+            const box = document.createElement("div");
+            box.id = "diag-restore"; box.style.cssText = "margin:8px 0;font-size:.82rem;line-height:1.9";
+            if (hist.length) {
+                const t0 = document.createElement("b"); t0.textContent = "نسخ إعدادات محفوظة — اضغط للاستعادة: "; box.appendChild(t0);
+                hist.slice(0, 6).forEach((h) => {
+                    const bt = document.createElement("button");
+                    bt.type = "button"; bt.className = "btn secondary";
+                    bt.style.cssText = "padding:4px 10px;margin:3px;font-size:.78rem";
+                    bt.textContent = mfFmtDT(h.t);
+                    bt.onclick = () => { try { localStorage.setItem("mirfaq.settings", h.j); location.reload(); } catch (e) {} };
+                    box.appendChild(bt);
+                });
+            } else box.textContent = "لا توجد نسخ إعدادات سابقة بعد.";
+            const anchorEl = document.getElementById("diag-setlog") || det || logEl;
+            anchorEl.parentNode.insertBefore(box, anchorEl.nextSibling);
+        }
+    } catch (e) {}
+    // سجل تغيّر الإعدادات: يكشف أي إعداد تغيّر ومتى (حتى لو تغيّر من غير تدخّل المستخدم)
+    try {
+        if (logEl && logEl.parentNode) {
+            let se = document.getElementById("diag-setlog");
+            if (!se) { se = document.createElement("div"); se.id = "diag-setlog"; se.style.cssText = "margin:6px 0;font-size:.8rem;opacity:.85;line-height:1.7"; if (det && det.parentNode) det.parentNode.insertBefore(se, det.nextSibling); else logEl.parentNode.insertBefore(se, logEl); }
+            let SL = []; try { SL = JSON.parse(localStorage.getItem("mirfaq.setLog") || "[]"); } catch (e) {}
+            se.textContent = SL.length ? ("آخر تغييرات الإعدادات: " + SL.slice(0, 4).join("  |  ")) : "سجل تغيّر الإعدادات: لا تغييرات مسجّلة بعد";
+        }
+    } catch (e) {}
     // سبب واضح عندما لا يعمل الأذان (السجل الأحدث أولاً)
     const L = d.log || "";
     const iFire = L.indexOf("انطلق منبه"), iOk = L.indexOf("بدأ صوت الأذان"), iBlock = L.indexOf("لم تبدأ بعد 20ث"), iFail = L.indexOf("فشل تشغيل صوت الأذان"), iVol = L.indexOf("صوت المنبهات 0/");
     let cause = "";
-    if (iBlock !== -1 && (iOk === -1 || iBlock < iOk)) cause = "آخر أذان لم يعمل: الهاتف منع تشغيل الصوت في الخلفية. فعّل «التشغيل التلقائي» لمِرفاق من إعدادات الهاتف وأوقف تحسين البطارية عنه.";
+    const iMiss = L.indexOf("فات منبه");
+    if (iMiss !== -1 && iMiss < (iOk === -1 ? 1e9 : iOk) && iMiss < (iFire === -1 ? 1e9 : iFire)) cause = "منبه مضى وقته ولم يُنبّه (الهاتف أخّر المنبه أكثر من 15 دقيقة، غالباً بسبب تحسين البطارية). أوقف تحسين البطارية عن مِرفاق وفعّل التشغيل التلقائي.";
+    else if (iBlock !== -1 && (iOk === -1 || iBlock < iOk)) cause = "آخر أذان لم يعمل: الهاتف منع تشغيل الصوت في الخلفية. فعّل «التشغيل التلقائي» لمِرفاق من إعدادات الهاتف وأوقف تحسين البطارية عنه.";
     else if (iFail !== -1 && (iOk === -1 || iFail < iOk)) cause = "آخر أذان لم يعمل: تعذّر تشغيل ملف الصوت، وظهر إشعار احتياطي بصوت الأذان.";
     else if (iVol !== -1 && (iOk === -1 || iVol < iOk)) cause = "وصل الأذان وصوت المنبهات كان صفراً؛ رفعه التطبيق تلقائياً.";
     else if (iFire !== -1 && iOk === -1) cause = "آخر منبه انطلق ولم يُسجَّل تشغيل الصوت بعد.";
@@ -246,7 +325,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (e) {}
     drainNativeLogs();
     document.body.classList.add("native-app");
-    pushNativeAlarms();
+    setTimeout(() => pushNativeAlarms(), 2500); // خارج مسار فتح الصفحة
 
     // قسم أذونات الأندرويد في صفحة الإعدادات
     const box = document.getElementById("native-alarms-card");
@@ -257,6 +336,11 @@ document.addEventListener("DOMContentLoaded", () => {
             document.getElementById("perm-exact").textContent = st.exact ? "مسموح ✓" : "غير مسموح ✗";
             document.getElementById("perm-notif").textContent = st.notifications ? "مسموح ✓" : "غير مسموح ✗";
             document.getElementById("perm-battery").textContent = st.batteryOk ? "مستثنى ✓" : "تحسين البطارية مفعّل (قد يمنع الأذان)";
+            try {
+                const ov = document.getElementById("perm-overlay");
+                if (ov) ov.textContent = (window.MirfaqAndroid.canOverlay && window.MirfaqAndroid.canOverlay())
+                    ? "مسموح ✓" : "غير مسموح ✗";
+            } catch (e) {}
             try { renderAdhanDiag(); } catch (e) {}
         };
         document.getElementById("btn-perm-exact")?.addEventListener("click", () => {
@@ -267,6 +351,13 @@ document.addEventListener("DOMContentLoaded", () => {
             setTimeout(refresh, 1000);
         });
         document.getElementById("btn-perm-oem")?.addEventListener("click", () => { try { window.MirfaqAndroid.openOemAutostart(); } catch (e) {} });
+        document.getElementById("btn-perm-overlay")?.addEventListener("click", () => {
+            try { window.MirfaqAndroid.openOverlaySettings(); } catch (e) {}
+            setTimeout(refresh, 1500);
+        });
+        document.getElementById("btn-test-nag")?.addEventListener("click", () => {
+            try { window.MirfaqAndroid.testNagPopup(); } catch (e) {}
+        });
         document.getElementById("btn-perm-battery")?.addEventListener("click", () => {
             window.MirfaqAndroid.openBatterySettings();
         });
@@ -288,11 +379,18 @@ document.addEventListener("DOMContentLoaded", () => {
             setTimeout(refresh, 4000);
             setTimeout(refresh, 75000);
         });
-        refresh();
+        setTimeout(refresh, 900); // التشخيص تحت الطيّ: لا حاجة إليه أثناء فتح الصفحة
     }
 });
 
 window.mfPermChanged = function () { try { pushNativeAlarms(true); renderAdhanDiag(); } catch (e) {} };
+
+/* بعد الرد على نافذة «هل صليت؟» أثناء فتح التطبيق: نسحب التسجيلات المعلّقة ونحدّث الواجهة */
+window.mfNagResult = function () {
+    try { drainNativeLogs(); } catch (e) {}
+    try { if (typeof renderPrayerCards === "function") renderPrayerCards(); } catch (e) {}
+    try { if (typeof updateTodayProgress === "function") updateTodayProgress(); } catch (e) {}
+};
 
 
 /* تحذير أحمر في الصفحة الرئيسية لو في شيء يمنع الأذان من الرنين */

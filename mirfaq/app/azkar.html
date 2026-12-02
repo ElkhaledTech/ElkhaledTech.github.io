@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="css/animations.css">
     <link rel="stylesheet" href="css/v2.css">
     <link rel="stylesheet" href="css/home2.css">
+    <link rel="stylesheet" href="css/azkar-pro.css">
 </head>
 <body>
 
@@ -36,21 +37,29 @@
     </div>
 </nav>
 
-<section class="az-cats" aria-label="تصنيفات الأذكار">
-    <button type="button" class="az-cat" data-t="morning"><i data-icon="sun"></i><b>أذكار الصباح</b></button>
-    <button type="button" class="az-cat" data-t="evening"><i data-icon="moon"></i><b>أذكار المساء</b></button>
-    <button type="button" class="az-cat" data-t="after-prayer"><i data-icon="mosque"></i><b>أذكار بعد الصلاة</b></button>
-    <button type="button" class="az-cat" data-t="sleep"><i data-icon="bell"></i><b>النوم والاستيقاظ</b></button>
-    <button type="button" class="az-cat" data-t="tasbeeh"><i data-icon="beads"></i><b>التسبيح والاستغفار</b></button>
-    <button type="button" class="az-cat" data-t="all"><i data-icon="book"></i><b>كل الأذكار</b></button>
-</section>
 
-<section class="azkar-search">
-    <h2>ابحث عن ذكر معين</h2>
-    <input type="text" id="search-input" placeholder="اكتب كلمة للبحث...">
 
-    <label for="filter-select">فلتر حسب النوع:</label>
-    <select id="filter-select">
+<section class="azkar-search az-hero">
+    <div class="az-hero-top">
+        <div class="az-hero-ic"><i data-icon="beads" data-icon-size="22"></i></div>
+        <div class="az-hero-tx">
+            <h1>الأذكار</h1>
+            <p>أذكار الصباح والمساء، وما بعد الصلاة، وعند النوم — بالعدد المأثور.</p>
+        </div>
+    </div>
+
+    <button type="button" class="az-now" id="az-now" hidden>
+        <span class="az-now-l">الوقت الآن</span>
+        <b id="az-now-t">أذكار الصباح</b>
+        <span class="az-now-go">اذهب</span>
+    </button>
+
+    <div class="hub-search-wrap">
+        <i data-icon="search" data-icon-size="18"></i>
+        <input id="search-input" type="search" placeholder="ابحث في الأذكار…" aria-label="ابحث في الأذكار">
+    </div>
+
+    <select id="filter-select" class="az-filter" aria-label="فلتر حسب النوع">
         <option value="all">الكل</option>
         <option value="after-prayer">أذكار بعد الصلاة</option>
         <option value="morning">أذكار الصباح</option>
@@ -61,8 +70,21 @@
     <p id="no-results" style="display:none;text-align:center;padding:10px;">لا توجد نتائج مطابقة</p>
 </section>
 
+<section class="az-cats" aria-label="تصنيفات الأذكار">
+    <button type="button" class="az-cat" data-t="morning"><i data-icon="sun"></i><b>أذكار الصباح</b></button>
+    <button type="button" class="az-cat" data-t="evening"><i data-icon="moon"></i><b>أذكار المساء</b></button>
+    <button type="button" class="az-cat" data-t="after-prayer"><i data-icon="mosque"></i><b>أذكار بعد الصلاة</b></button>
+    <button type="button" class="az-cat" data-t="sleep"><i data-icon="bell"></i><b>النوم والاستيقاظ</b></button>
+    <button type="button" class="az-cat" data-t="tasbeeh"><i data-icon="beads"></i><b>التسبيح والاستغفار</b></button>
+    <button type="button" class="az-cat" data-t="all"><i data-icon="book"></i><b>كل الأذكار</b></button>
+</section>
+
 <section class="azkar-after-prayer" data-azkar-type="after-prayer">
-    <h2>أذكار بعد الصلاة المفروضة</h2>
+    <header class="az-sec-h">
+        <span class="az-sec-ic"><i data-icon="mosque" data-icon-size="20"></i></span>
+        <div><h2>أذكار بعد الصلاة المفروضة</h2><p>تُقال بعد كل صلاة مكتوبة.</p></div>
+        <span class="az-sec-n"></span>
+    </header>
     <ul class="azkar-list">
         <li><strong>أستغفر الله</strong> - 3 مرات</li>
         <li><strong>اللهم أنت السلام ومنك السلام تباركت يا ذا الجلال والإكرام</strong> - 1 مرة</li>
@@ -96,7 +118,11 @@
 </section>
 
 <section class="morning-azkar" data-azkar-type="morning">
-    <h2>أذكار الصباح</h2>
+    <header class="az-sec-h">
+        <span class="az-sec-ic"><i data-icon="sun" data-icon-size="20"></i></span>
+        <div><h2>أذكار الصباح</h2><p>من طلوع الفجر إلى الضحى.</p></div>
+        <span class="az-sec-n"></span>
+    </header>
 
     <div class="azkar-group">
         <h3>القرآن الكريم</h3>
@@ -134,7 +160,11 @@
 </section>
 
 <section class="evening-azkar" data-azkar-type="evening">
-    <h2>أذكار المساء</h2>
+    <header class="az-sec-h">
+        <span class="az-sec-ic"><i data-icon="moon" data-icon-size="20"></i></span>
+        <div><h2>أذكار المساء</h2><p>من بعد العصر إلى المغرب.</p></div>
+        <span class="az-sec-n"></span>
+    </header>
 
     <div class="azkar-group">
         <h3>القرآن الكريم</h3>
@@ -168,7 +198,11 @@
 </section>
 
 <section class="sleep-azkar" data-azkar-type="sleep">
-    <h2>أذكار النوم والاستيقاظ</h2>
+    <header class="az-sec-h">
+        <span class="az-sec-ic"><i data-icon="bell" data-icon-size="20"></i></span>
+        <div><h2>أذكار النوم والاستيقاظ</h2><p>ما يُقال عند المنام وعند القيام.</p></div>
+        <span class="az-sec-n"></span>
+    </header>
     <ul class="azkar-list">
         <li><strong>عند النوم:</strong> يجمع كفّيه ثم ينفث فيهما ويقرأ: <span class="qv" data-q="112:1-4"></span> <span class="qv" data-q="113:1-5"></span> <span class="qv" data-q="114:1-6"></span> ثم يمسح بهما ما استطاع من جسده، يبدأ برأسه ووجهه وما أقبل من جسده، <em>3 مرات</em> (رواه البخاري).</li>
         <li><strong>آية الكرسي</strong> عند النوم، فلا يزال عليه من الله حافظ (رواه البخاري): <span class="qv" data-q="2:255"></span></li>
@@ -189,6 +223,7 @@
 <script src="js/main.js"></script>
 <script src="js/azkar.js"></script>
 <script src="js/azkar-cats.js"></script>
+<script src="js/azkar-pro.js"></script>
 
 
 

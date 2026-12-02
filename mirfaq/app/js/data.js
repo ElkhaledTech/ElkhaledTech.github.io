@@ -307,24 +307,33 @@ function loadSettings() {
     }
 }
 
-/* ترقية 4.3.3: الأذان صار إشعاراً افتراضياً (صوت الأذان + زر «إيقاف الأذان»)،
-   والشاشة الكاملة صارت خياراً في الإعدادات. تعمل مرة واحدة فقط حتى لا نُلغي اختيار المستخدم لاحقاً. */
+/* 4.3.4: التطبيق لا يغيّر أي إعداد محفوظ للمستخدم من نفسه.
+   (4.3.3 كان يطفئ «شاشة أذان كاملة» تلقائياً عند الترقية، فظهر للمستخدم أن الإعدادات اتغيّرت من غير تدخّل.) */
 function mfMigrateAdhanMode(saved) {
     try {
         if (localStorage.getItem("mirfaq.mig.adhanNotif") === "1") return;
         localStorage.setItem("mirfaq.mig.adhanNotif", "1");
-        // في المتصفح لا إشعارات نظام، فالشاشة تبقى الافتراضي ولا نغيّر إعداد أحد
-        if (!(typeof isNativeApp === "function" && isNativeApp())) return;
-        if (saved && saved.ads && typeof saved.ads === "object" && saved.ads.on === true) {
-            saved.ads.on = false;
-            localStorage.setItem("mirfaq.settings", JSON.stringify(saved));
-        }
+        // لا كتابة على mirfaq.settings هنا إطلاقاً
     } catch (e) {}
 }
 
 function saveSettings(s) {
     const str = JSON.stringify(s);
     window.__mfSaveErr = null;
+    // سجل تغيّر الإعدادات: يُظهر في كارت التشخيص أي إعداد تغيّر ومتى (حتى نعرف هل تغيّر من نفسه أم بتدخّل)
+    try {
+        const prev = JSON.parse(localStorage.getItem("mirfaq.settings") || "{}");
+        const pick = (o) => ({ on: o.adhanOnPrayer, pre: o.preReminder, ready: (o.x || {}).ready, iq: (o.x || {}).iqSoon, ads: (o.ads || {}).on, mode: o.adhanMode, snd: o.adhanSound, ong: (o.x || {}).ongoing, voice: o.voice, city: o.cityIndex, lat: o.customLat, lon: o.customLon });
+        const NM = { on: "الأذان عند الوقت", pre: "تذكير قبل الأذان", ready: "استعد للصلاة", iq: "اقتراب الإقامة", ads: "شاشة أذان كاملة", mode: "وضع الأذان", snd: "صوت الأذان", ong: "إشعار الصلاة القادمة", voice: "حزمة الصوت", city: "المدينة", lat: "خط العرض", lon: "خط الطول" };
+        const A = pick(prev), B = pick(s);
+        const sh = (v) => (v === undefined || v === null || v === "" ? "—" : String(v));
+        const diff = Object.keys(NM).filter((k) => sh(A[k]) !== sh(B[k])).map((k) => NM[k] + ": " + sh(A[k]) + " ← " + sh(B[k]));
+        if (diff.length && Object.keys(prev).length) {
+            const L = JSON.parse(localStorage.getItem("mirfaq.setLog") || "[]");
+            L.unshift(new Date().toLocaleString("en-GB", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) + " · " + diff.join("، "));
+            localStorage.setItem("mirfaq.setLog", JSON.stringify(L.slice(0, 10)));
+        }
+    } catch (e) {}
     try {
         localStorage.setItem("mirfaq.settings", str);
         // قراءة عكسية للتأكد أن الحفظ تم فعلاً
@@ -494,9 +503,18 @@ function getAdhanSrc() {
 /* ---------- سجل الصلوات اليومي ---------- */
 const LOG_KEY = "mirfaq.prayerLog";
 
+/* كتابة نص فقط عند تغيّره: يمنع إبطال التنسيق والتخطيط كل ثانية */
+function mfSet(el, v) { if (el && el.textContent !== v) el.textContent = v; }
+
+var __logCache = { raw: null, v: {} };
 function loadLog() {
-    try { return JSON.parse(localStorage.getItem(LOG_KEY) || "{}"); }
-    catch (e) { return {}; }
+    try {
+        var raw = localStorage.getItem(LOG_KEY) || "{}";
+        if (__logCache.raw === raw) return __logCache.v;
+        var v = JSON.parse(raw);
+        __logCache = { raw: raw, v: v };
+        return v;
+    } catch (e) { return {}; }
 }
 
 function saveLog(log) {
@@ -577,3 +595,37 @@ function lastThirdOfNight() {
     const nightLen = fajr - maghrib;
     return new Date(fajr.getTime() - nightLen / 3);
 }
+
+/* ===== وضع الأداء التلقائي للأجهزة الضعيفة =====
+   يقيس زمن الإطار بعد استقرار الصفحة (١.٢ ثانية)، وإن كان الجهاز بطيئًا يضيف
+   class = perf-lite الذي يوقف الحركات التزيينية ويخفّف الظلال.
+   لا يحذف أي عنصر ولا يغيّر الترتيب. يمكن للسياسة المحفوظة تجاوزه:
+   mirfaq.perfLite = "on" | "off". */
+(function () {
+    var pref = null;
+    try { pref = localStorage.getItem("mirfaq.perfLite"); } catch (e) {}
+    window.mfPerfLite = function () { return !!(document.body && document.body.classList.contains("perf-lite")); };
+    function run() {
+        try {
+            if (pref === "off") return;
+            if (pref === "on") { document.body.classList.add("perf-lite"); return; }
+            // جهاز ضعيف معروف من مواصفاته: معالج بأربع أنوية أو أقل، أو ذاكرة ٣ جيجا أو أقل
+            try {
+                var cores = navigator.hardwareConcurrency || 8;
+                var mem = navigator.deviceMemory || 8;
+                if (cores <= 4 || mem <= 3) { document.body.classList.add("perf-lite"); return; }
+            } catch (e) {}
+            var frames = [], last = performance.now(), n = 0;
+            function tick(t) {
+                frames.push(t - last); last = t;
+                if (++n < 90) requestAnimationFrame(tick);
+                else {
+                    frames.sort(function (a, b) { return a - b; });
+                    if (frames[Math.floor(frames.length / 2)] > 22) document.body.classList.add("perf-lite");
+                }
+            }
+            requestAnimationFrame(tick);
+        } catch (e) {}
+    }
+    setTimeout(run, 1200);
+})();

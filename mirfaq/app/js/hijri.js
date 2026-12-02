@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     if (h.m !== 9) evs.push(T("13 و14 و15 من كل شهر: الأيام البيض (يُستحب صيامها)"));
     if (h.m === 12) evs.unshift(T("من 1 إلى 9 ذو الحجة: أيام العشر، «ما من أيام العمل الصالح فيهن أحب إلى الله من هذه الأيام» (رواه البخاري)"));
-    if (h.m === 9) evs.push(T("شهر رمضان: ‏ راجع إمساكية رمضان من صفحة رمضان"));
+    if (h.m === 9) evs.push(T("شهر رمضان: ‏ راجع صفحة رمضان"));
     const gf = new Intl.DateTimeFormat(mfLocale(), { month: "long", year: "numeric" });
     const g1 = gf.format(days[0].dt), g2 = gf.format(days[days.length - 1].dt);
     title.title = g1 + (g1 === g2 ? "" : " - " + g2);

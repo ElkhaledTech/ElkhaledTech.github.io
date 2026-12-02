@@ -1,0 +1,76 @@
+.qa-hero{display:flex;gap:14px;align-items:center;padding:18px 16px;margin-bottom:14px;border-radius:22px;color:#fff;background:linear-gradient(160deg,#14513f,#0a2d23)}
+.qa-hero h1{margin:0 0 4px;font-size:1.4rem;color:#fff}
+.qa-hero p{margin:0;font-size:.88rem;line-height:1.8;color:rgba(255,255,255,.85)}
+.qa-hero-ic{flex:0 0 54px;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#e7cf8f,#c9a24a);color:#0a2d23}
+.qa-hero-ic .mf-icon{width:28px;height:28px}
+.qa-card{padding:14px}
+.qa-main{padding-bottom:230px}
+.qa-gtitle{display:flex;align-items:center;gap:8px;border:0!important;margin:16px 0 8px!important;font-size:.95rem!important}
+.qa-gtitle:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold,#c9a24a)}
+.qa-rcard{border-radius:18px!important;transition:transform .15s,border-color .15s,box-shadow .15s}
+.qa-rcard:active{transform:scale(.98)}
+.qa-rcard:hover{box-shadow:0 4px 14px rgba(20,81,63,.12)}
+.qa-rplay{background:linear-gradient(145deg,#1b6b53,#0f4a39)!important}
+.qa-shead strong{font-size:1.1rem}
+.qa-sum{margin:2px 0 10px;font-size:.85rem;color:var(--ink-soft,#5b6b64)}
+.qa-chips{display:flex;gap:8px;margin-bottom:10px}
+.qa-chip{padding:7px 16px;border-radius:99px;border:1.5px solid var(--line,#e3d5b5);background:transparent;color:inherit;font:inherit;font-size:.85rem;cursor:pointer}
+.qa-chip.on{background:#14513f;border-color:#14513f;color:#fff}
+.qa-empty{text-align:center;padding:24px 0;color:var(--ink-soft,#5b6b64)}
+.qa-srow{display:flex;align-items:center;gap:12px;padding:10px 8px;margin:0;border:0!important;border-radius:16px;transition:background .15s}
+.qa-srow+.qa-srow{margin-top:2px}
+.qa-srow.is-cur{background:rgba(20,81,63,.08)}
+.qa-snum{position:relative;width:40px!important;height:40px!important;flex:0 0 40px!important;border:0!important;border-radius:0!important;display:grid;place-items:center}
+.qa-snum:before{content:"";position:absolute;inset:3px;border:1.5px solid var(--gold,#c9a24a);border-radius:10px;transform:rotate(45deg)}
+.qa-snum b{position:relative;font-size:.85rem;color:var(--gold,#c9a24a)}
+.qa-sinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.qa-sname{font-weight:800;font-size:1rem;color:var(--ink,#21302a)}
+.qa-ssub{font-size:.76rem;color:var(--ink-soft,#5b6b64)}
+.qa-srow.is-playing .qa-sname{color:#14513f}
+.qa-sdl,.qa-splay{width:44px;height:44px;flex:0 0 44px;border-radius:50%;border:1.5px solid var(--line,#e3d5b5);background:transparent;color:var(--ink,#21302a);display:grid;place-items:center;cursor:pointer;position:relative;padding:0}
+.qa-splay{background:#14513f;border-color:#14513f;color:#fff}
+.qa-sdl.done{background:rgba(20,81,63,.12);border-color:#14513f;color:#14513f}
+.qa-sdl.busy{border-color:transparent}
+.qa-ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#c9a24a calc(var(--p)*1%),rgba(0,0,0,.1) 0);-webkit-mask:radial-gradient(circle,transparent 15px,#000 16px);mask:radial-gradient(circle,transparent 15px,#000 16px)}
+.qa-pct{position:relative;font-size:.62rem;font-weight:800}
+.qa-spin{width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:qaspin .8s linear infinite;display:inline-block}
+.qa-srow:not(.qa-x) .qa-sdl .qa-spin{border-color:rgba(0,0,0,.15);border-top-color:#14513f}
+@keyframes qaspin{to{transform:rotate(360deg)}}
+.mu-playbtn .qa-spin{width:24px;height:24px}
+.mu-player.is-loading .qa-pl-sub{color:#b8892f}
+.qa-bufwrap{position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:rgba(0,0,0,.08);pointer-events:none;overflow:hidden}
+.qa-buf{height:100%;width:0;background:rgba(201,162,74,.5);transition:width .3s}
+.qa-seekrow{position:relative}
+.qa-seekrow input{position:relative;width:100%;background:transparent}
+.mu-player{border-radius:22px!important;padding:16px!important}
+.mu-pl-title{font-size:1.05rem!important;font-weight:800}
+body.dark .qa-hero{background:linear-gradient(160deg,#10382d,#071c16)}
+body.dark .qa-srow.is-cur{background:rgba(231,207,143,.08)}
+body.dark .qa-snum:before,body.dark .qa-snum b{border-color:#e7cf8f;color:#e7cf8f}
+body.dark .qa-sdl{color:#e9f2ec;border-color:rgba(231,207,143,.3)}
+body.dark .qa-sdl.done{background:rgba(231,207,143,.12);color:#e7cf8f;border-color:#e7cf8f}
+body.dark .qa-splay{background:#1f6b54;border-color:#1f6b54}
+body.dark .qa-srow .qa-sdl .qa-spin{border-color:rgba(255,255,255,.2);border-top-color:#e7cf8f}
+body.dark .qa-chip{border-color:rgba(231,207,143,.3)}
+body.dark .qa-chip.on{background:#1f6b54;border-color:#1f6b54}
+body.dark .qa-srow.is-playing .qa-sname{color:#e7cf8f}
+body.dark .qa-ssub{color:#a9bdb3}
+body.dark .qa-bufwrap{background:rgba(255,255,255,.1)}
+
+#qa-speed{width:74px!important;min-width:0!important;height:38px!important;padding:0 8px!important;font-size:.8rem!important;flex:0 0 74px}
+.mu-pl-row1{align-items:center;gap:10px}
+.mu-player{bottom:84px!important;padding:12px 14px!important}
+.qa-seekrow{margin:6px 0 10px!important}
+.qa-times{margin:4px 0 0!important}
+#qa-player #qa-speed{width:78px!important;min-width:78px!important;max-width:78px!important;min-height:38px!important;height:38px!important;margin:0!important;padding:0 6px!important;font-size:14px!important;flex:0 0 78px!important}
+#qa-pl-sub{white-space:normal}
+#qa-player .mfui-btn{width:84px!important;min-width:84px!important;max-width:84px!important;flex:0 0 84px!important;height:40px!important;min-height:40px!important;margin:0!important;padding:0 8px!important;font-size:.85rem!important}
+.mu-pl-row1>div{flex:1;min-width:0}
+/* وسم المكية والمدنية */
+.mk-b{display:inline-block;font-style:normal;font-size:.68rem;font-weight:700;line-height:1;padding:3px 8px;border-radius:99px;margin-inline-start:6px;vertical-align:middle;border:1px solid transparent}
+.mk-b.mk-mk{background:rgba(201,162,74,.16);color:#8a6a1c;border-color:rgba(201,162,74,.5)}
+.mk-b.mk-md{background:rgba(20,81,63,.1);color:#14513f;border-color:rgba(20,81,63,.35)}
+body.dark .mk-b.mk-mk{background:rgba(231,207,143,.12);color:#e7cf8f;border-color:rgba(231,207,143,.4)}
+body.dark .mk-b.mk-md{background:rgba(94,196,160,.12);color:#8fe0c0;border-color:rgba(94,196,160,.4)}
+.qa-sname{white-space:nowrap}
+body.dark .mu-iconbtn:not(.mu-playbtn){background:#12302a;color:#e7cf8f;border-color:rgba(231,207,143,.3)}

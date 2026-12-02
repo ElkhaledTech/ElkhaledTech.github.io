@@ -58,7 +58,8 @@ document.addEventListener("DOMContentLoaded", window.mfApplyFontSize);
         const SIMPLE = (typeof loadSettings === "function") && !!loadSettings().simpleMode;
         document.body.classList.toggle("simple-mode", SIMPLE);
         const TABS_USE = SIMPLE ? TABS.slice(0, 2) : TABS;
-        const MORE_USE = SIMPLE ? TABS.slice(2).concat(MORE) : MORE;
+        const MORE_RAW = SIMPLE ? TABS.slice(2).concat(MORE) : MORE;
+        const MORE_USE = MORE_RAW.filter((m) => !(window.MIRFAQ_FLAGS && window.MIRFAQ_FLAGS.imsakiya === false && m.href === "ramadan.html"));
         const bar = document.createElement("nav");
         bar.className = "tabbar";
         bar.setAttribute("aria-label", "التنقل");
@@ -99,7 +100,7 @@ document.addEventListener("DOMContentLoaded", window.mfApplyFontSize);
                 '<a href="https://www.tiktok.com/@elkhaled_tech" target="_blank" rel="noopener">تيك توك</a>' +
                 '<a href="https://khaledmousa2005.github.io/" target="_blank" rel="noopener">موقع الشركة</a>' +
                 '<a href="mailto:elkhaledtech@gmail.com">البريد</a></div>' +
-                '<p class="mf-f-copy">&copy; 2026 الخالد تك &middot; مِرفاق 4.2 &middot; <a href="about.html">عن مِرفاق</a> &middot; <a href="help.html">مساعدة</a></p>';
+                '<p class="mf-f-copy">&copy; 2026 الخالد تك &middot; مِرفاق 4.3.4 &middot; <a href="about.html">عن مِرفاق</a> &middot; <a href="support.html">الدعم</a></p>';
             const tb = document.querySelector(".tabbar");
             document.body.insertBefore(ft, tb || null);
         }

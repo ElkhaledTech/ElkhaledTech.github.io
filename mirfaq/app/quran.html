@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/cards.css">
     <link rel="stylesheet" href="css/v2.css">
+    <link rel="stylesheet" href="css/mushaf-pro.css">
 </head>
 <body class="mu-body">
 <script>try{if(JSON.parse(localStorage.getItem("mirfaq.settings")||"{}").simpleMode)document.body.classList.add("simple-mode")}catch(e){}</script>
@@ -23,6 +24,7 @@
     </div>
     <div class="nav-left">
         <a href="index.html">الرئيسية</a>
+        <a href="tafsir.html">المصحف بالتفسير</a>
         <a href="quran-audio.html">المصحف الصوتي</a>
         <a href="khatmah.html">الختمة</a>
         <a href="settings.html">الإعدادات</a>
@@ -38,7 +40,7 @@
     <div class="mu-topbar-l">
       <select id="mu-reciter" class="mu-reciter" aria-label="القارئ"></select>
       <button class="mu-iconbtn" id="mu-dl" type="button" aria-label="تنزيل السورة للاستماع دون اتصال"></button>
-      <button class="mu-iconbtn" id="mu-readmode" type="button" aria-label="وضع القراءة"><i data-icon="book"></i></button>
+      <button class="mu-iconbtn" id="mu-opts" type="button" aria-label="خيارات القراءة"><i data-icon="gear"></i></button>
     </div>
   </div>
 
@@ -46,13 +48,23 @@
     <div class="mu-frame-in">
       <div id="mu-page" class="mu-page" dir="rtl" data-noi18n="1"></div>
     </div>
-    <div class="mu-footrow mu-chrome">
+    <div class="mu-progress mu-chrome"><div id="mu-prog" class="mu-prog"></div></div>
+    <div class="mu-slider-row mu-chrome" id="mu-slrow"><input id="mu-slider" type="range" min="1" max="604" step="1" value="1" dir="rtl" aria-label="التنقل بين الصفحات"></div>
+    <div class="mu-footrow mu-chrome" id="mu-footrow">
       <button class="mu-iconbtn" id="mu-pgnext" type="button" aria-label="الصفحة السابقة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 6l6 6-6 6"/></svg></button>
       <span id="mu-foot" class="mu-foot"></span>
       <button class="mu-iconbtn" id="mu-pgprev" type="button" aria-label="الصفحة التالية"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 6l-6 6 6 6"/></svg></button>
     </div>
   </div>
 
+  <div class="mu-tz mu-tz-r mu-chrome" id="mu-tz-r" aria-hidden="true"></div><div class="mu-tz mu-tz-l mu-chrome" id="mu-tz-l" aria-hidden="true"></div>
+  <!-- التمرير التلقائي -->
+  <div class="mu-auto mu-chrome" id="mu-auto" style="display:none">
+    <button class="mu-iconbtn mu-playbtn" id="mu-auto-play" type="button" aria-label="تشغيل أو إيقاف التمرير التلقائي"><i data-icon="play"></i></button>
+    <div class="mu-auto-sp"><span>بطيء</span><input id="mu-auto-sp" type="range" min="1" max="6" step="1" value="3" dir="rtl" aria-label="سرعة التمرير"><span>سريع</span></div>
+    <b id="mu-auto-lv" class="mu-auto-lv">٣</b>
+    <button class="mu-iconbtn" id="mu-auto-x" type="button" aria-label="إغلاق التمرير التلقائي">✕</button>
+  </div>
   <!-- المشغل -->
   <div class="mu-player mu-chrome" id="mu-player" style="display:none">
     <div class="mu-pl-row1">
@@ -73,6 +85,7 @@
   </div>
 
   <!-- شريط التحكم السفلي -->
+  <button class="mu-fab mu-fab-l mu-chrome" id="mu-fab-o" type="button" aria-label="خيارات القراءة"><i data-icon="gear"></i></button><button class="mu-fab mu-fab-r mu-chrome" id="mu-fab-a" type="button" aria-label="التمرير التلقائي"><i data-icon="play"></i></button>
   <button class="mu-ctl-t mu-chrome" id="mu-ctl-t" type="button"><i data-icon="index"></i> الانتقال: سورة · جزء · صفحة · آية</button>
   <div class="mu-ctl mu-chrome" id="mu-ctl">
     <div class="mu-seg" role="tablist">
@@ -94,11 +107,43 @@
   </div>
 </main>
 
+<!-- خيارات القراءة -->
+<div class="mu-sheet" id="mu-opt" role="dialog" aria-modal="true">
+  <div class="mu-sheet-c mu-opt-c">
+    <div class="mu-sheet-h"><strong>خيارات القراءة</strong><button class="mu-iconbtn" id="mu-opt-x" type="button" aria-label="إغلاق">✕</button></div>
+    <div class="mu-opt-body">
+      <div class="mu-og"><h4>التصفح</h4>
+        <div class="mu-chips" data-k="mode"><button type="button" data-v="pages">صفحة بصفحة</button><button type="button" data-v="cont">تمرير متصل لكل المصحف</button></div>
+      </div>
+      <div class="mu-og" id="mu-og-nav"><h4>طرق التنقل بين الصفحات</h4>
+        <label class="mu-sw"><input type="checkbox" data-k="swipe"><span>السحب بالإصبع يمينًا ويسارًا</span></label>
+        <label class="mu-sw"><input type="checkbox" data-k="tap"><span>النقر على حافتي الشاشة</span></label>
+        <label class="mu-sw"><input type="checkbox" data-k="btns"><span>أزرار السابق والتالي</span></label>
+        <label class="mu-sw"><input type="checkbox" data-k="slider"><span>شريط تمرير الصفحات</span></label>
+        <p class="mu-hint">شريط الانتقال (سورة · جزء · صفحة · آية) متاح دائمًا.</p>
+      </div>
+      <div class="mu-og"><h4>حجم الخط</h4>
+        <div class="mu-fs"><button type="button" class="mu-iconbtn" id="mu-fs-m" aria-label="تصغير الخط">أ−</button><input id="mu-fs" type="range" min="20" max="44" step="2" value="26" dir="rtl" aria-label="حجم الخط"><button type="button" class="mu-iconbtn" id="mu-fs-p" aria-label="تكبير الخط">أ+</button></div>
+      </div>
+      <div class="mu-og"><h4>تباعد الأسطر</h4>
+        <div class="mu-chips" data-k="lh"><button type="button" data-v="1.9">مضغوط</button><button type="button" data-v="2.25">متوسط</button><button type="button" data-v="2.7">واسع</button></div>
+      </div>
+      <div class="mu-og"><h4>تنسيق الكلمات</h4>
+        <div class="mu-chips" data-k="al"><button type="button" data-v="right">متصل</button><button type="button" data-v="just">مضبوط الأسطر</button><button type="button" data-v="ayah">آية في كل سطر</button></div>
+      </div>
+      <div class="mu-og"><h4>أدوات القراءة</h4>
+        <button class="mu-sheet-it" id="mu-autoopen" type="button"><i data-icon="play"></i> التمرير التلقائي</button>
+        <button class="mu-sheet-it" id="mu-readmode" type="button"><i data-icon="book"></i> وضع القراءة (إخفاء الأشرطة)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ورقة إجراءات الآية -->
 <div class="mu-sheet" id="mu-sheet" role="dialog" aria-modal="true">
   <div class="mu-sheet-c">
     <div class="mu-sheet-h"><strong id="mu-sheet-t"></strong><button class="mu-iconbtn" id="mu-sheet-x" type="button" aria-label="إغلاق">✕</button></div>
-    <button class="mu-sheet-it" id="mu-sh-tafsir" type="button"><i data-icon="book"></i> التفسير (يحتاج اتصالاً)</button>
+    <button class="mu-sheet-it" id="mu-sh-tafsir" type="button"><i data-icon="book"></i> التفسير الميسَّر (دون اتصال)</button>
     <button class="mu-sheet-it" id="mu-sh-listen" type="button"><i data-icon="play"></i> استماع من هذه الآية</button>
     <button class="mu-sheet-it" id="mu-sh-copy" type="button"><i data-icon="check"></i> نسخ الآية</button>
     <button class="mu-sheet-it" id="mu-sh-mark" type="button"><i data-icon="star"></i> حفظ علامة</button>

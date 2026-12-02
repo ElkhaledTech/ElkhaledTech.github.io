@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const pt = computePrayerTimes(dt);
       const ks = dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0");
       const isT = ks === todayStr;
-      html += "<tr" + (isT ? " class='ram-today'" : "") + "><td>" + ar(i + 1) + "</td><td>" + dt.toLocaleDateString(mfLocale(), { weekday: "short", day: "numeric", month: "numeric" }) + "</td><td>" + fmt(new Date(pt.fajr.getTime() - imsakMin * 60000)) + "</td><td>" + fmt(pt.fajr) + "</td><td>" + fmt(pt.maghrib) + "</td><td><input type='checkbox' class='ram-fast' data-d='" + (i + 1) + "'" + (log[i + 1] ? " checked" : "") + " aria-label='صمت'></td></tr>";
+      html += "<tr" + (isT ? " class='ram-today'" : "") + "><td>" + ar(i + 1) + "</td><td>" + dt.toLocaleDateString(mfLocale(), { weekday: "short", day: "numeric", month: "numeric" }) + "</td><td>" + fmt(new Date(pt.fajr.getTime() - imsakMin * 60000)) + "</td><td>" + fmt(pt.maghrib) + "</td><td><input type='checkbox' class='ram-fast' data-d='" + (i + 1) + "'" + (log[i + 1] ? " checked" : "") + " aria-label='صمت'></td></tr>";
     }
     tbl.innerHTML = html;
     const upd = () => { const n = Object.keys(log).filter((k) => log[k]).length; document.getElementById("ram-count").textContent = ar(n) + " يوماً من 30"; };

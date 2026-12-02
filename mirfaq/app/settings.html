@@ -141,7 +141,9 @@
         <details class="set-details" id="native-alarms-wrap">
             <summary>تشخيص الأذان في الخلفية (تطبيق أندرويد)</summary>
             <div class="card" id="native-alarms-card" style="display:none">
-                <p class="cal-note">لكي يرنّ الأذان والتطبيق مغلق، فعّل الأذونات التالية. تُجدول المنبهات من مواقيت جهازك، وتُعاد جدولتها بعد إعادة التشغيل.</p>
+                <h3 id="diag-title" style="margin:0 0 6px;font-size:1.05rem;font-weight:800">حالة الأذان في الخلفية</h3>
+                <p id="diag-status" style="margin:0 0 6px;font-weight:800;font-size:1rem">جارٍ الفحص…</p>
+                <p class="cal-note" id="diag-hint" style="margin:0 0 10px">لكي يرنّ الأذان والتطبيق مغلق، فعّل الأذونات التالية. تُجدول المنبهات من مواقيت جهازك، وتُعاد جدولتها بعد إعادة التشغيل.</p>
                 <p>المنبهات الدقيقة: <strong id="perm-exact">...</strong></p>
                 <button class="btn" id="btn-perm-exact">ضبط المنبهات الدقيقة</button>
                 <p style="margin-top:12px">الإشعارات: <strong id="perm-notif">...</strong></p>
@@ -150,6 +152,11 @@
                 <button class="btn" id="btn-perm-battery">استثناء من تحسين البطارية</button>
                 <p style="margin-top:12px;font-size:0.85rem;line-height:1.7">بعض الهواتف (هواوي، هونر، شاومي، أوبو، سامسونج) توقف التطبيق في الخلفية فلا يرن الأذان. اسمح للتطبيق بالتشغيل التلقائي وبالعمل في الخلفية.</p>
                 <button class="btn" id="btn-perm-oem">فتح إعدادات التشغيل التلقائي</button>
+                <p style="margin-top:12px">نافذة «هل صليت؟» فوق التطبيقات: <strong id="perm-overlay">...</strong></p>
+                <button class="btn" id="btn-perm-overlay">السماح بالعرض فوق التطبيقات</button>
+                <button class="btn" id="btn-test-nag" style="margin-top:6px">معاينة نافذة «هل صليت؟» الآن</button>
+                <p style="margin-top:6px;font-size:0.82rem;line-height:1.7;opacity:0.85">بدون هذا الإذن تظهر النافذة كاملة على شاشة القفل عند إغلاق الهاتف، وكإشعار منسدل عندما يكون الهاتف مفتوحاً.</p>
+                <div id="diag-dev" hidden style="border-top:1px dashed rgba(128,128,128,.35);margin-top:14px;padding-top:10px">
                 <p style="margin-top:12px">الجدولة: <strong id="perm-sched">...</strong></p>
                 <p style="margin-top:6px;font-size:0.85rem;opacity:0.85" id="perm-sched-detail"></p>
                 <p style="margin-top:12px">الإشعار الدائم: <strong id="perm-ongoing" style="font-size:0.85rem;line-height:1.7;display:block">...</strong></p>
@@ -163,6 +170,7 @@
                     <summary style="cursor:pointer;font-size:0.9rem">سجل الأذان</summary>
                     <pre id="diag-log" style="white-space:pre-wrap;font-size:0.78rem;line-height:1.6;margin-top:8px;opacity:0.85;direction:ltr;text-align:left"></pre>
                 </details>
+                </div>
             </div>
         </details>
     </div>
@@ -277,7 +285,7 @@
         <div class="set-row">
             <div class="set-rl"><span class="set-rt">تذكير «هل صليت؟» بعد الأذان بـ</span><small class="set-rd">يتوقف إذا سجّلت الصلاة</small></div>
             <select id="set-nag">
-                <option value="0">بدون</option><option value="5">5 دقائق</option><option value="10">10 دقائق</option><option value="15">15 دقيقة</option><option value="20">20 دقيقة</option><option value="30">30 دقيقة</option>
+                <option value="0">بدون</option><option value="5">5 دقائق</option><option value="10">10 دقائق</option><option value="15">15 دقيقة</option><option value="20">20 دقيقة</option><option value="25">25 دقيقة</option><option value="30">30 دقيقة</option><option value="35">35 دقيقة</option><option value="45">45 دقيقة</option>
             </select>
         </div>
         <div class="set-row">
@@ -387,6 +395,7 @@
 <script src="js/data.js"></script>
 <script src="js/cities-gov.js"></script>
 <script src="js/main.js"></script>
+<script src="js/nafl.js"></script>
 <script src="js/native.js"></script>
 <script src="js/wallpapers.js"></script>
 <script src="js/settings.js"></script>
@@ -395,8 +404,33 @@
 <script src="js/location.js"></script>
 <script src="js/settings-layout.js"></script>
 <script src="js/settings-search.js"></script>
-<p id="set-version" style="text-align:center;font-size:0.8rem;opacity:0.6;margin:18px 0 4px">مِرفاق · الإصدار 4.3.3</p>
+<p id="set-version" style="text-align:center;font-size:0.8rem;opacity:0.6;margin:18px 0 4px">مِرفاق · الإصدار 4.3.4</p>
 <script src="js/pre-sound.js"></script>
 <script src="js/display-settings.js"></script>
+<script>
+(function () {
+  function apply() {
+    var dev = document.getElementById("diag-dev");
+    if (dev) dev.hidden = localStorage.getItem("mirfaq.diagDev") !== "1";
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    apply();
+    var t = document.getElementById("diag-title");
+    if (!t) return;
+    var n = 0, tm = null;
+    t.addEventListener("click", function () {
+      n++;
+      clearTimeout(tm);
+      tm = setTimeout(function () { n = 0; }, 1000);
+      if (n >= 7) {
+        n = 0;
+        var on = localStorage.getItem("mirfaq.diagDev") === "1";
+        localStorage.setItem("mirfaq.diagDev", on ? "0" : "1");
+        apply();
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>

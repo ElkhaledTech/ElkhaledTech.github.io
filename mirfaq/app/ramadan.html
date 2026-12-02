@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>مِرفاق - إمساكية رمضان</title>
+    <title>مِرفاق - رمضان</title>
     <meta name="theme-color" content="#0f172a">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" href="icons/icon-192.png">
@@ -44,13 +44,36 @@
   </div>
   <p class="ram-note" id="ram-h-note"></p>
   <p class="ram-fine">الموعد تقديري بتقويم أم القرى، وقد يختلف يوماً. تعلن دار الإفتاء المصرية بداية الشهر برؤية الهلال ليلة ٢٩ شعبان.</p>
-  <div class="ram-actions"><a class="btn small" href="plans.html">ابدأ خطة ختمة</a><a class="btn small neutral" href="#ram-body">الإمساكية</a></div>
+  <div class="ram-actions"><a class="btn small" href="plans.html">ابدأ خطة ختمة</a><a class="btn small neutral" href="#ram-body" data-feature="imsakiya">الإمساكية</a></div>
 </section>
-<div class="card"><h2><i data-icon="moon"></i> <span id="ram-title">إمساكية رمضان</span></h2>
+<section class="card ram-today" id="ram-today" hidden>
+  <div class="ram-today-head"><span class="ram-badge" id="ram-today-badge">—</span><span class="ram-today-t" id="ram-today-date"></span></div>
+  <div class="ram-today-grid">
+    <div class="ram-cell2"><small>الإمساك</small><b id="ram-imsak">—</b></div>
+    <div class="ram-cell2"><small>الفجر</small><b id="ram-fajr">—</b></div>
+    <div class="ram-cell2"><small>المغرب</small><b id="ram-maghrib">—</b></div>
+  </div>
+  <p class="ram-today-cd" id="ram-today-cd">—</p>
+</section>
+<div class="card" data-feature="imsakiya"><h2><i data-icon="moon"></i> <span id="ram-title">إمساكية رمضان</span></h2>
+<div class="ram-prog"><div class="ram-prog-bar"><i id="ram-prog-fill"></i></div><p class="ram-prog-txt" id="ram-prog-txt"></p></div>
 <p class="cal-note" id="ram-loc"></p>
 <p class="cal-note">الأوقات محسوبة على جهازك بحسب مدينتك وطريقة الحساب في الإعدادات. بداية الشهر تُحسب بتقويم أم القرى وقد تختلف يوماً عن رؤية الهلال في بلدك، فاعتمد إعلان دار الإفتاء. اضبط منبه السحور وتنبيه الإفطار من الإعدادات.</p>
 <p style="font-weight:700">أيام الصيام المسجّلة: <span id="ram-count">0</span></p>
-<div style="overflow-x:auto"><table class="ram-table"><thead><tr><th>#</th><th>اليوم</th><th>إمساك</th><th>الفجر</th><th>المغرب</th><th>صمت</th></tr></thead><tbody id="ram-body"></tbody></table></div></div>
+<div style="overflow-x:auto"><table class="ram-table"><thead><tr><th>#</th><th>اليوم</th><th>إمساك</th><th>المغرب</th><th>صمت</th></tr></thead><tbody id="ram-body"></tbody></table></div></div>
+<section class="card ram-fadl">
+<h2><i data-icon="sparkle"></i> فضل رمضان وأعماله</h2>
+<p class="cal-note">نصوص مختصرة ثابتة، بمصدرها ودرجتها.</p>
+<div class="ram-fadl-item"><h3>فضل صيامه</h3><p>«مَن صام رمضانَ إيماناً واحتساباً غُفر له ما تقدَّم من ذنبه»</p><small>متفق عليه</small></div>
+<div class="ram-fadl-item"><h3>فضل قيامه</h3><p>«مَن قام رمضانَ إيماناً واحتساباً غُفر له ما تقدَّم من ذنبه»</p><small>متفق عليه</small></div>
+<div class="ram-fadl-item"><h3>السحور</h3><p>«تسحَّروا فإنَّ في السَّحورِ بركةً»</p><small>متفق عليه</small></div>
+<div class="ram-fadl-item"><h3>تعجيل الفطر</h3><p>«لا يزال الناسُ بخيرٍ ما عجَّلوا الفطر»</p><small>متفق عليه</small></div>
+<div class="ram-fadl-item"><h3>دعوة الصائم</h3><p>«للصائم عند فطره دعوةٌ لا تُرد»</p><small>رواه ابن ماجه، وحسّنه الألباني</small></div>
+<div class="ram-fadl-item"><h3>ليلة القدر</h3><p>«تحرَّوا ليلةَ القدرِ في العشرِ الأواخرِ من رمضان»</p><small>رواه البخاري</small></div>
+<div class="ram-fadl-item"><h3>الاعتكاف</h3><p>«كان النبيُّ ﷺ يعتكفُ العشرَ الأواخرَ من رمضان»</p><small>متفق عليه</small></div>
+<div class="ram-fadl-item"><h3>زكاة الفطر</h3><p>«فرض رسولُ الله ﷺ زكاةَ الفطرِ صاعاً من تمرٍ أو صاعاً من شعيرٍ على العبدِ والحرِّ والذكرِ والأنثى والصغيرِ والكبيرِ من المسلمين»</p><small>متفق عليه</small></div>
+</section>
+
 <div class="card ram-dua-sec"><h2><i data-icon="moon"></i> أذكار الصائم وأدعيته</h2>
 <p class="cal-note">أدعية مأثورة ثابتة، بمصدرها. اختر ما يناسبك وردّده بخشوع.</p>
 <div class="ram-dua"><h3>عند رؤية الهلال</h3><p class="mood-d">اللَّهُمَّ أَهْلِلْهُ عَلَيْنَا بِالْأَمْنِ وَالْإِيمَانِ، وَالسَّلَامَةِ وَالْإِسْلَامِ، رَبِّي وَرَبُّكَ اللَّهُ</p><small class="cal-note">رواه الترمذي وابن ماجه، وحسّنه الألباني</small></div>
@@ -65,7 +88,38 @@
 .ram-dua h3{margin:0 0 6px;font-size:1rem;color:#8a6d1f}
 .ram-dua .mood-d{margin:4px 0;font-size:1.18rem;line-height:2.2;font-weight:600}
 .ram-dua small{display:block;margin-top:6px}
-.ram-table{width:100%;border-collapse:collapse;font-size:.92rem;text-align:center}.ram-table th,.ram-table td{padding:7px 4px;border-bottom:1px solid rgba(128,128,128,.25)}.ram-table tr.ram-today{background:rgba(201,162,74,.22);font-weight:700}.ram-fast{width:20px;height:20px}.mood-d{font-size:1.15rem;line-height:2.1}</style>
+.ram-table{width:100%;border-collapse:collapse;font-size:.86rem;text-align:center;table-layout:fixed}
+.ram-table th,.ram-table td{padding:8px 2px;border-bottom:1px solid rgba(128,128,128,.22);white-space:nowrap}
+.ram-table th{font-size:.78rem;color:var(--ink-soft);font-weight:700}
+.ram-table th:nth-child(1),.ram-table td:nth-child(1){width:30px;color:var(--ink-soft);font-size:.78rem}
+.ram-table th:nth-child(2),.ram-table td:nth-child(2){white-space:normal;font-size:.8rem;line-height:1.5}
+.ram-table th:nth-child(3),.ram-table td:nth-child(3),.ram-table th:nth-child(4),.ram-table td:nth-child(4){width:64px;font-weight:700}
+.ram-table th:nth-child(5),.ram-table td:nth-child(5){width:40px}
+.ram-table td:nth-child(4){color:var(--emerald-700,#0b6b4f)}.ram-table tr.ram-today{background:rgba(201,162,74,.22);font-weight:700}.ram-fast{width:20px;height:20px}.mood-d{font-size:1.15rem;line-height:2.1}
+.ram-today{padding:16px 16px 14px}
+.ram-today-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.ram-badge{font-size:.74rem;font-weight:800;color:#7a5a15;background:rgba(233,196,106,.28);border-radius:9px;padding:3px 9px}
+body.dark .ram-badge{color:#f0d79a;background:rgba(233,196,106,.18)}
+.ram-today-t{font-size:.85rem;color:var(--ink-soft)}
+.ram-today-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ram-cell2{background:rgba(11,107,79,.06);border:1px solid rgba(11,107,79,.12);border-radius:14px;padding:10px 6px;text-align:center}
+body.dark .ram-cell2{background:rgba(127,224,189,.08);border-color:rgba(127,224,189,.14)}
+.ram-cell2 small{display:block;font-size:.72rem;color:var(--ink-soft);margin-bottom:3px}
+.ram-cell2 b{font-size:.95rem;font-weight:800;color:var(--emerald-700,#0b6b4f)}
+body.dark .ram-cell2 b{color:var(--mint,#7fe0bd)}
+.ram-today-cd{margin:12px 0 0;text-align:center;font-size:.92rem;font-weight:800;color:#8a6d1f;line-height:1.8}
+body.dark .ram-today-cd{color:#e6c878}
+.ram-prog{margin:6px 0 12px}
+.ram-prog-bar{height:8px;border-radius:6px;background:rgba(128,128,128,.18);overflow:hidden}
+.ram-prog-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0b6b4f,#c9a24a);border-radius:6px}
+.ram-prog-txt{margin:6px 0 0;font-size:.8rem;color:var(--ink-soft)}
+.ram-fadl-item{border-bottom:1px solid rgba(128,128,128,.18);padding:11px 0}
+.ram-fadl-item:last-child{border-bottom:0;padding-bottom:2px}
+.ram-fadl-item h3{margin:0 0 4px;font-size:.92rem;font-weight:800;color:var(--emerald-700,#0b6b4f)}
+body.dark .ram-fadl-item h3{color:var(--mint,#7fe0bd)}
+.ram-fadl-item p{margin:0;font-size:1.02rem;line-height:2.05;font-weight:600}
+.ram-fadl-item small{display:block;margin-top:4px;font-size:.74rem;color:var(--ink-soft)}
+</style>
 </main>
 <script src="js/icons.js"></script>
 <script src="js/shell.js"></script>
@@ -79,6 +133,81 @@
 <script src="js/hijri.js"></script>
 <script src="js/extra-pages.js"></script>
 <script src="js/ramadan-hero.js"></script>
+<script>
+(function () {
+  function hijriParts(d) {
+    try {
+      var off = 0;
+      try { off = (loadSettings().hijriOffset || 0); } catch (e) {}
+      var dd = new Date(d.getTime() + off * 86400000);
+      var f = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { day: "numeric", month: "numeric" });
+      var p = f.formatToParts(dd), day = 0, mon = 0;
+      p.forEach(function (x) { if (x.type === "day") day = parseInt(x.value, 10); if (x.type === "month") mon = parseInt(x.value, 10); });
+      return { day: day, month: mon };
+    } catch (e) { return null; }
+  }
+  function fmt(d) {
+    try { return d.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", hour12: true }); } catch (e) { return "—"; }
+  }
+  function diffTxt(ms) {
+    if (ms < 0) ms = 0;
+    var h = Math.floor(ms / 3600000), m = Math.floor((ms % 3600000) / 60000), s = Math.floor((ms % 60000) / 1000);
+    return (h > 0 ? h + " ساعة و" : "") + m + " دقيقة و" + s + " ثانية";
+  }
+  var lastTxt = "";
+  function build() {
+    var box = document.getElementById("ram-today");
+    if (!box || typeof computePrayerTimes !== "function") return;
+    var now = new Date();
+    var hp = hijriParts(now);
+    var inRamadan = hp && hp.month === 9;
+    var t = computePrayerTimes(now);
+    var pf = document.getElementById("ram-prog-fill"), pt = document.getElementById("ram-prog-txt");
+    if (pf && pt) {
+      var dnum = inRamadan ? hp.day : 0;
+      pf.style.width = Math.min(100, (dnum / 30) * 100) + "%";
+      pt.textContent = inRamadan ? ("اليوم " + dnum + " من رمضان — بقي " + Math.max(0, 30 - dnum) + " يوماً") : "لم يبدأ رمضان بعد — تُعلن بدايته برؤية الهلال.";
+    }
+    if (!inRamadan) { box.hidden = true; return; }
+    box.hidden = false;
+    var bd = document.getElementById("ram-today-badge");
+    if (bd) bd.textContent = "اليوم " + hp.day + " من رمضان";
+    var dt = document.getElementById("ram-today-date");
+    if (dt) dt.textContent = now.toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long" });
+    var i1 = document.getElementById("ram-imsak"), i2 = document.getElementById("ram-fajr"), i3 = document.getElementById("ram-maghrib");
+    if (i1) i1.textContent = fmt(new Date(t.fajr.getTime() - 10 * 60000));
+    if (i2) i2.textContent = fmt(t.fajr);
+    if (i3) i3.textContent = fmt(t.maghrib);
+    tick();
+  }
+  function tick() {
+    var el = document.getElementById("ram-today-cd");
+    var box = document.getElementById("ram-today");
+    if (!el || !box || box.hidden) return;
+    var now = new Date();
+    var t = computePrayerTimes(now);
+    var maghrib = t.maghrib, imsak = new Date(t.fajr.getTime() - 10 * 60000);
+    var txt;
+    if (now < imsak) txt = "بقي على الإمساك " + diffTxt(imsak - now);
+    else if (now < maghrib) txt = "بقي على الإفطار " + diffTxt(maghrib - now);
+    else txt = "تمّ الإفطار — تقبّل الله منك";
+    if (txt !== lastTxt) { el.textContent = txt; lastTxt = txt; }
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    build();
+    setInterval(function () { if (!document.hidden) tick(); }, 1000);
+  });
+})();
+</script>
 
+<script>
+/* إخفاء الإمساكية مؤقتاً حتى تحديث رمضان — الكود باقٍ كما هو */
+document.addEventListener("DOMContentLoaded", function () {
+  if (!(window.MIRFAQ_FLAGS && window.MIRFAQ_FLAGS.imsakiya === false)) return;
+  document.querySelectorAll('[data-feature="imsakiya"]').forEach(function (el) {
+    el.style.display = "none"; el.setAttribute("hidden", "");
+  });
+});
+</script>
 </body>
 </html>

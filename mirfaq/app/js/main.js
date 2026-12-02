@@ -47,14 +47,21 @@ function startClock() {
     const dateEl = document.querySelector(".current-date");
     const timeEl = document.querySelector(".current-time");
     if (!dateEl && !timeEl) return;
+    let dk = "", dateStr = "";
     const update = () => {
         const now = new Date();
-        const hijri = hijriDate();
-        const greg = now.toLocaleDateString(mfLocale(), {
-            weekday: "long", year: "numeric", month: "long", day: "numeric",
-        });
-        if (dateEl) dateEl.textContent = greg + " | " + hijri;
-        if (timeEl) timeEl.textContent = formatClock(now);
+        if (dateEl) {
+            const k = now.getFullYear() + "-" + now.getMonth() + "-" + now.getDate();
+            if (k !== dk) {
+                dk = k;
+                const greg = now.toLocaleDateString(mfLocale(), {
+                    weekday: "long", year: "numeric", month: "long", day: "numeric",
+                });
+                dateStr = greg + " | " + hijriDate();
+            }
+            mfSet(dateEl, dateStr);
+        }
+        if (timeEl) mfSet(timeEl, formatClock(now));
     };
     update();
     setInterval(() => { if (!document.hidden) update(); }, 1000);

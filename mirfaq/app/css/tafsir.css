@@ -1,0 +1,37 @@
+.tf-pick{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 12px}
+.tf-pick select{flex:1 1 180px;min-width:0;height:46px;border-radius:14px;border:1.5px solid rgba(201,162,74,.6);background:#fffaf0;color:#14513f;font:inherit;font-weight:700;padding:0 12px}
+.tf-pick-r{display:flex;gap:8px;flex:1 1 150px}
+.tf-pick-r input{flex:1;min-width:0;height:46px;margin:0}
+.tf-pick-r .btn{height:46px;padding:0 16px;white-space:nowrap}
+.tf-fsbtns{display:flex;gap:6px}
+.tf-fsbtns .mu-iconbtn{width:46px;font-weight:800}
+.tf-in{padding:16px 14px 20px}
+.tf-ay{padding:14px 0 16px;border-bottom:1px solid rgba(201,162,74,.28);scroll-margin-top:70px;content-visibility:auto;contain-intrinsic-size:auto 220px}
+.tf-ay:last-of-type{border-bottom:0}
+.tf-ay.hl{background:rgba(201,162,74,.14);border-radius:12px;padding-inline:8px}
+.tf-q,.tf-q *{font-family:"Amiri Quran","Amiri","Noto Naskh Arabic",serif;font-size:var(--tf-q,26px);line-height:2.2;color:#1f1a0e;text-align:right}
+.tf-q .q-end{display:inline-flex;align-items:center;justify-content:center;min-width:1.55em;height:1.55em;padding:0 .2em;margin:0 .2em;border:1.4px solid #c9a24a;border-radius:50%;color:#a07a24;font-family:"Cairo",sans-serif;font-size:.5em;font-weight:700;line-height:1;vertical-align:.35em;background:rgba(201,162,74,.1);box-sizing:border-box}
+.tf-t{margin-top:8px;padding:12px 14px;border-radius:14px;background:rgba(20,81,63,.07);border-inline-start:4px solid #14513f}
+.tf-t-h{display:block;font-family:"Cairo",sans-serif;font-size:.74rem;font-weight:800;color:#14513f;margin-bottom:4px}
+.tf-t p{margin:0;font-family:"Almarai","Cairo",sans-serif;font-size:var(--tf-t,16px);line-height:2;color:#2a2a22;text-align:right;white-space:pre-line}
+.tf-more{display:block;width:100%;margin:14px 0 4px;padding:13px;border-radius:14px;border:1.5px solid rgba(201,162,74,.7);background:#fffaf0;color:#14513f;font:inherit;font-weight:800;cursor:pointer}
+.tf-nav{display:flex;gap:10px;margin-top:16px}.tf-nav .btn{flex:1}
+.tf-note{font-size:.78rem;color:#6b7a73;text-align:center;margin:12px 8px 90px}
+.tf-basm{text-align:center;font-family:"Amiri Quran",serif;font-size:1.1em;color:#14513f;margin:8px 0 2px}
+body.dark .tf-pick select{background:#12302a;color:#e7cf8f;border-color:rgba(231,207,143,.5)}
+body.dark .tf-ay{border-bottom-color:rgba(231,207,143,.2)}
+body.dark .tf-ay.hl{background:rgba(231,207,143,.12)}
+body.dark .tf-q{color:#efe6cc}
+body.dark .tf-q .q-end{border-color:#e7cf8f;color:#e7cf8f;background:rgba(231,207,143,.1)}
+body.dark .tf-t{background:rgba(231,207,143,.07);border-inline-start-color:#e7cf8f}
+body.dark .tf-t-h{color:#e7cf8f}
+body.dark .tf-t p{color:#e6ddc4}
+body.dark .tf-more{background:#12302a;color:#e7cf8f;border-color:rgba(231,207,143,.5)}
+body.dark .tf-basm{color:#e7cf8f}
+body.dark .tf-note{color:#a9bdb3}
+body.dark .tf-fsbtns .mu-iconbtn{background:#12302a;color:#e7cf8f;border-color:rgba(231,207,143,.3)}
+.tf-pick-r{flex-wrap:nowrap;align-items:stretch}
+.tf-pick-r input{flex:0 0 110px;width:110px;border-radius:14px;border:1.5px solid rgba(201,162,74,.6);background:#fffaf0;color:#14513f;font:inherit;font-weight:700;padding:0 12px;text-align:center;box-sizing:border-box}
+.tf-pick-r .btn{flex:1;margin:0;display:flex;align-items:center;justify-content:center}
+body.dark .tf-pick-r input{background:#12302a;color:#e7cf8f;border-color:rgba(231,207,143,.5)}
+.tf-pick select{flex:1 1 100%}

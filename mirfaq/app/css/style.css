@@ -510,7 +510,7 @@ body.dark .header-buttons button.active-mode {
 /* كارت الصلاة القادمة */
 .prayer-card.next {
     border: 2px solid #27ae60;
-    animation: cardIn 0.45s both, nextGlow 3s ease-in-out 0.5s infinite;
+    animation: cardIn 0.45s both;
     background: linear-gradient(145deg, rgba(39,174,96,0.22), rgba(255,255,255,0.35));
 }
 @keyframes nextGlow {
