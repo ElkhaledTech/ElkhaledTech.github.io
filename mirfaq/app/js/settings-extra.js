@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
     "<label>الشكل</label>" + sel("a-style", [["auto", "تلقائي حسب الصلاة"], ["random", "عشوائي"]].concat((typeof MF_ADHAN_STYLES !== "undefined" ? MF_ADHAN_STYLES : []).map((x) => [x[0], x[1]])), A.style || "auto") +
     "<label>طريقة الإغلاق</label>" + chk("a-c-btn", "زر الإغلاق ×", AC.btn) + chk("a-c-swipe", "السحب لأسفل", AC.swipe) + chk("a-c-tap", "الضغط في أي مكان", AC.tap) +
     chk("a-c-auto", "إغلاق تلقائي بعد انتهاء الأذان", AC.auto) + "<label>الإغلاق التلقائي بعد (ثواني)</label>" + sel("a-c-delay", [[0, "فوراً"], [5, 5], [10, 10], [20, 20], [30, 30], [60, 60]], AC.delay) +
-    "<p class='cal-note'>أي إغلاق منك (زر × أو السحب لأسفل) يوقف الأذان فوراً ويغلق الشاشة والإشعار. الإغلاق التلقائي بعد انتهاء الأذان لا يقطع الدعاء.</p>" +
+    "<p class='cal-note'>أي إغلاق منك (زر × أو السحب لأسفل) يوقف الأذان فوراً ويغلق الشاشة" + (NAT ? " والإشعار" : "") + ". الإغلاق التلقائي بعد انتهاء الأذان لا يقطع الدعاء.</p>" +
     "<button class='btn' id='a-test' type='button'>تجربة الأذان الآن</button><p class='cal-note'>التجربة تشغّل أذان الصلاة المختار حالياً (أذان الفجر إن اخترت)، وتظهر معه الشاشة الكاملة إن كانت مفعّلة. تعمل في التطبيق بالصوت الكامل، وفي المتصفح بمقطع الأذان.</p>";
   const card = document.createElement("div");
   card.className = "card"; card.id = "extra-card";
