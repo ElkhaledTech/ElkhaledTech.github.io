@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /mirfaq/app/
+
+Sitemap: https://elkhaledtech.github.io/sitemap.xml
