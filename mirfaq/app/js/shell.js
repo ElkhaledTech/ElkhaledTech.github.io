@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", window.mfApplyFontSize);
         { href: "index.html", icon: "mosque", label: "الرئيسية" },
         { href: "azkar.html", icon: "book", label: "الأذكار" },
         { href: "tasbih.html", icon: "beads", label: "السبحة" },
-        { href: "settings.html", icon: "gear", label: "الإعدادات" },
+        { href: "quran.html", icon: "quran", label: "المصحف" },
     ];
     const MORE = [
         { href: "tools.html", icon: "star", label: "كل الأدوات" },
@@ -102,7 +102,7 @@ document.addEventListener("DOMContentLoaded", window.mfApplyFontSize);
                 '<a href="https://www.tiktok.com/@elkhaled_tech" target="_blank" rel="noopener">تيك توك</a>' +
                 '<a href="https://khaledmousa2005.github.io/" target="_blank" rel="noopener">موقع الشركة</a>' +
                 '<a href="mailto:elkhaledtech@gmail.com">البريد</a></div>' +
-                '<p class="mf-f-copy">&copy; 2026 الخالد تك &middot; مِرفاق 4.3.4 &middot; <a href="about.html">عن مِرفاق</a> &middot; <a href="support.html">الدعم</a></p>';
+                '<p class="mf-f-copy">&copy; 2026 الخالد تك &middot; مِرفاق &middot; نسخة الويب &middot; <a href="about.html">عن مِرفاق</a> &middot; <a href="support.html">الدعم</a></p>';
             const tb = document.querySelector(".tabbar");
             document.body.insertBefore(ft, tb || null);
         }

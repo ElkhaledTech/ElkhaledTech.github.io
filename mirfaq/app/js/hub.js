@@ -95,7 +95,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     if (!q) {
       html += '<div class="hub-about">' +
-        '<div class="hub-brand"><img src="Mirfaq.png" alt="" class="hub-logo"><div><b>مِرفاق</b><small>الإصدار ٤٫٣٫٤</small></div></div>' +
+        '<div class="hub-brand"><img src="Mirfaq.png" alt="" class="hub-logo"><div><b>مِرفاق</b><small>نسخة الويب</small></div></div>' +
         '<p class="hub-brand-line">تطبيق الصلاة والأذكار — تطوير <b>EL KHALED TECH</b></p>' +
         '<div class="hub-links"><a href="about.html">عن التطبيق</a><a href="support.html">الدعم</a></div>' +
         "</div>";
