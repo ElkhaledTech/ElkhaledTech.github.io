@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
     "<p class='cal-note'>إشعارات عادية بأذكار قصيرة، بدون إذن «العرض فوق التطبيقات».</p>" +
     "<h3>نسخ احتياطي</h3><button class='btn' id='x-bk' type='button'>نسخ بياناتي</button> <button class='btn' id='x-rs' type='button'>استعادة من نسخة</button>" +
     "<p class='cal-note'>النسخة نص تحفظه لديك (كرسالة إلى نفسك مثلاً). تبقى جميع البيانات على جهازك، ولا يُرسَل شيء إلى أي خادم.</p>" +
-    "<p class='cal-note'>رقم الإصدار: 4.5.15</p>";
+    "<p class='cal-note'>رقم الإصدار: 4.3.4</p>";
   anchor.parentNode.insertBefore(card, anchor);
   const $ = (id) => document.getElementById(id);
   document.getElementById("save-settings").addEventListener("click", () => {

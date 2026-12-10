@@ -100,7 +100,7 @@ document.addEventListener("DOMContentLoaded", window.mfApplyFontSize);
                 '<a href="https://www.tiktok.com/@elkhaled_tech" target="_blank" rel="noopener">تيك توك</a>' +
                 '<a href="https://khaledmousa2005.github.io/" target="_blank" rel="noopener">موقع الشركة</a>' +
                 '<a href="mailto:elkhaledtech@gmail.com">البريد</a></div>' +
-                '<p class="mf-f-copy">&copy; 2026 الخالد تك &middot; مِرفاق 4.5.15 &middot; <a href="about.html">عن مِرفاق</a> &middot; <a href="support.html">الدعم</a></p>';
+                '<p class="mf-f-copy">&copy; 2026 الخالد تك &middot; مِرفاق 4.3.4 &middot; <a href="about.html">عن مِرفاق</a> &middot; <a href="support.html">الدعم</a></p>';
             const tb = document.querySelector(".tabbar");
             document.body.insertBefore(ft, tb || null);
         }
