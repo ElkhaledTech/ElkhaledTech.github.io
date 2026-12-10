@@ -3,7 +3,7 @@
    يخزن كل ملفات التطبيق للعمل بدون إنترنت
 ========================================= */
 
-const CACHE_VERSION = "mirfaq-v4.3.4-r4";
+const CACHE_VERSION = "mirfaq-v4.3.4-r5";
 
 const ASSETS = [
   "img/charity/aburish.webp", "img/charity/clothing.webp", "img/charity/efb.webp", "img/charity/kasr.webp", "img/charity/lifemakers.webp", "img/charity/mersal.webp", "img/charity/myf.webp", "img/charity/orman.webp", "img/charity/rc.webp", "img/charity/resala.webp", "img/charity/zahrawan.webp", "img/charity/zakat.webp",
@@ -38,7 +38,7 @@ const ASSETS = [
     "css/azkar.css",
     "css/cards.css",
     "css/animations.css",
-    "css/v2.css","css/qa-pro.css","css/mushaf-pro.css",
+    "css/v2.css","css/qa-pro.css","css/mushaf-pro.css","quran-audio.html","js/reciters.js","js/quran-audio.js","data/mf_reciters.json",
     "js/adhan.umd.js",
     "js/data.js",
     "js/icons.js",

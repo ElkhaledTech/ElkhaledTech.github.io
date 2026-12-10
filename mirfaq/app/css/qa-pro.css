@@ -74,3 +74,14 @@ body.dark .mk-b.mk-mk{background:rgba(231,207,143,.12);color:#e7cf8f;border-colo
 body.dark .mk-b.mk-md{background:rgba(94,196,160,.12);color:#8fe0c0;border-color:rgba(94,196,160,.4)}
 .qa-sname{white-space:nowrap}
 body.dark .mu-iconbtn:not(.mu-playbtn){background:#12302a;color:#e7cf8f;border-color:rgba(231,207,143,.3)}
+
+/* شارة النوع في قائمة القرّاء: مرتل / مجود */
+.qa-badge{flex:0 0 auto;align-self:center;padding:3px 10px;border-radius:99px;font-size:.68rem;font-weight:800;line-height:1.6;border:1px solid transparent;white-space:nowrap}
+.qa-badge-mr{background:rgba(20,81,63,.08);color:#14513f;border-color:rgba(20,81,63,.18)}
+.qa-badge-mj{background:linear-gradient(135deg,#e7cf8f,#c9a24a);color:#3a2c07;border-color:#b98f2f;box-shadow:0 1px 3px rgba(201,162,74,.35)}
+body.dark .qa-badge-mr{background:rgba(134,239,172,.12);color:#a7f3d0;border-color:rgba(134,239,172,.25)}
+body.dark .qa-badge-mj{background:linear-gradient(135deg,#e7cf8f,#c9a24a);color:#2a1f05;border-color:#b98f2f}
+
+/* أسماء القرّاء كاملة بلا اقتطاع */
+.qa-rname{white-space:normal;overflow:visible;text-overflow:clip;padding-left:0;line-height:1.4}
+.qa-rcard{gap:10px}
