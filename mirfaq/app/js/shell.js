@@ -10,9 +10,11 @@
         } catch (e) {}
     };
     window.mfApplyFontSize();
-    if (document.readyState === "loading") function mfApplyWallpaper(){
+    window.mfApplyWallpaper = function mfApplyWallpaper(){
   try{
-    var id=((JSON.parse(localStorage.getItem("mirfaq.settings")||"{}")).wallpaper)||"";
+    var ss={};try{ss=JSON.parse(localStorage.getItem("mirfaq.settings")||"{}")||{};}catch(e){}
+    /* خلفية المستخدم أولاً، وإن لم يختر شيئاً قط تُطبّق الخلفية الافتراضية من لوحة التحكم */
+    var id=("wallpaper" in ss)?(ss.wallpaper||""):(((window.mfRemote||{}).wallpaper||{}).default||"");
     var st=document.getElementById("mf-wp-style");
     if(!/^[a-z0-9-]+$/.test(id))id="";
     if(!id){document.body.classList.remove("has-wp");if(st)st.remove();return;}
@@ -21,9 +23,9 @@
       'body.dark.has-wp{background:linear-gradient(rgba(6,22,26,0.9),rgba(6,22,26,0.9)),url("wp/'+id+'.webp") center/cover no-repeat fixed!important}';
     document.body.classList.add("has-wp");
   }catch(e){}
-}
-window.mfApplyWallpaper=mfApplyWallpaper;
-document.addEventListener("DOMContentLoaded",mfApplyWallpaper);
+};
+document.addEventListener("DOMContentLoaded", window.mfApplyWallpaper);
+window.addEventListener("mfconfig", window.mfApplyWallpaper);
 document.addEventListener("DOMContentLoaded", window.mfApplyFontSize);
     const TABS = [
         { href: "index.html", icon: "mosque", label: "الرئيسية" },

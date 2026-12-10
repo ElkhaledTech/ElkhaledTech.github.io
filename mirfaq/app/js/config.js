@@ -8,7 +8,7 @@ var MF_POP_ICON = '<div class="mf-pop-ico"><svg viewBox="0 0 64 64" width="44" h
 (function () {
   const MF_CONFIG_URL = "https://khaledmousa2005.github.io/mirfaq-config/config.json"; // غيّره لرابط الملف الفعلي
   const KEY = "mirfaq.remoteConfig", DISMISS = "mirfaq.bannerDismissed";
-  const PAGE_ID = { "index.html": "home", "qibla.html": "qibla", "quran.html": "quran", "khatmah.html": "khatmah", "cards.html": "cards", "hijri.html": "hijri", "ramadan.html": "ramadan", "mood.html": "mood", "hajj.html": "hajj", "tasbih.html": "tasbih", "azkar.html": "azkar", "names.html": "names", "stats.html": "stats", "achievements.html": "achievements", "missed-prayers.html": "missed", "missed-fasting.html": "fasting", "nawafel.html": "nawafel", "wudu.html": "wudu", "fiqh.html": "fiqh", "settings.html": "settings", "about.html": "about" };
+  const PAGE_ID = { "index.html": "home", "qibla.html": "qibla", "quran.html": "quran", "quran-audio.html": "quran_audio", "tafsir.html": "quran", "khatmah.html": "khatmah", "cards.html": "cards", "hijri.html": "hijri", "ramadan.html": "ramadan", "mood.html": "mood", "hajj.html": "hajj", "tasbih.html": "tasbih", "azkar.html": "azkar", "names.html": "names", "stats.html": "stats", "achievements.html": "achievements", "missed-prayers.html": "missed", "missed-fasting.html": "fasting", "nafl-fasting.html": "fasting", "nawafel.html": "nawafel", "wudu.html": "wudu", "fiqh.html": "fiqh", "donate.html": "donate", "settings.html": "settings", "about.html": "about" };
   const DEFAULTS = {
     minAndroid: { api: 26, message: { ar: "هذا الإصدار يتطلب أندرويد 8.0 أو أحدث." } },
     donate: {
@@ -71,7 +71,7 @@ var MF_POP_ICON = '<div class="mf-pop-ico"><svg viewBox="0 0 64 64" width="44" h
     if (id && !window.mfFeatureOn(id) && main) {
       main.innerHTML = ""; const d = document.createElement("div"); d.className = "card mf-maint"; d.textContent = "هذا القسم غير متاح حالياً"; main.appendChild(d);
     }
-    document.querySelectorAll(".tabbar a.tab, .more-item").forEach((a) => {
+    document.querySelectorAll(".tabbar a.tab, .more-item, .hub-item, .hub-chip").forEach((a) => {
       const h = (a.getAttribute("href") || ""); const k = PAGE_ID[h]; if (k && !window.mfFeatureOn(k)) a.style.display = "none";
     });
     // إشعار المستخدمين من لوحة التحكم يُعرض كبانر أو نافذة حسب اختياره
