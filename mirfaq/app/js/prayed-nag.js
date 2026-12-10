@@ -118,7 +118,8 @@
     db.appendChild(dd);
     var sb = document.createElement("p"); sb.className = "mfn-sub"; sb.textContent = cheer;
     box.appendChild(k); box.appendChild(t); box.appendChild(db); box.appendChild(sb);
-    box.onclick = close;
+    /* الإغلاق بالنقر على الكارت، بعد دورة الحدث الحالية حتى لا يغلقه نقر «صليت» نفسه */
+    setTimeout(function () { box.onclick = close; }, 0);
     clearTimeout(window.__mfnT);
     window.__mfnT = setTimeout(close, DUA_MS);
   }
