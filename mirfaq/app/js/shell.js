@@ -73,6 +73,7 @@ document.addEventListener("DOMContentLoaded", window.mfApplyFontSize);
             '<button class="tab more-tab' + (moreActive ? " active" : "") + '" id="more-tab" type="button">' +
             mirfaqIcon("star", 24) + '<span>المزيد</span></button>';
         document.body.appendChild(bar);
+        document.body.classList.add("has-tabbar");
 
         const sheet = document.createElement("div");
         sheet.className = "more-sheet";
